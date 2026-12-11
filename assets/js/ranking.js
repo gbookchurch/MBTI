@@ -67,7 +67,7 @@
   const root = document.getElementById('ranking-compare');
   if (!root || root.dataset.v194Enhanced === 'true') return;
   root.dataset.v194Enhanced = 'true';
-  const TOTALS = { lay: 29006, pastor: 1800 };
+  const TOTALS = { lay: 30112, pastor: 1985 };
   const LABELS = { lay: '平信徒', pastor: '牧者' };
   const maps = { lay: new Map(), pastor: new Map() };
   root.querySelectorAll('.rank-compare-row').forEach(row => {

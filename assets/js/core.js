@@ -27,7 +27,7 @@ const MBTI_TYPES = [
             SP: {accent:'#B76745', deep:'#78412E', soft:'#F6E7DF'},
             NT: {accent:'#304C40', deep:'#1F372E', soft:'#E7EEEA'}
         };
-        const BASE_TITLE = '教會 MBTI 大調查 | 近 3 萬位基督徒最像哪種人格？';
+        const BASE_TITLE = '教會 MBTI 大調查 | 超過 3 萬位基督徒最像哪種人格？';
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const MBTI_PROFILE_EXTRAS = {
             "ESTP": {
@@ -1185,8 +1185,8 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
                 });
             });
         }
-        // v311：首頁與資料說明顯示「完成填答」人數；16 型、四軸、四大氣質群仍由有效分型卡片計算。
-        const RESPONSE_TOTALS = { lay: 29166, pastor: 1808, all: 30974 };
+        // v314：首頁與資料說明顯示「完成填答」人數；16 型、四軸、四大氣質群由最新有效分型卡片計算。
+        const RESPONSE_TOTALS = { lay: 30272, pastor: 1993, all: 32265 };
         function initHero() {
             const totals=RESPONSE_TOTALS;
             const heroTotal=document.getElementById('hero-total');
@@ -1321,7 +1321,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             document.querySelectorAll('[data-temperament-total]').forEach((node) => {
                 node.textContent = layTotal.toLocaleString('zh-TW');
             });
-            // v311：100 人縮影用最大餘數法分配，四群合計固定 100 人，且與畫面顯示的一位小數比例一致（例如 NF 32.5% → 33 人）。
+            // v311：100 人縮影用最大餘數法分配，四群合計固定 100 人，且與畫面顯示的一位小數比例一致（依目前一位小數比例以最大餘數法分配）。
             const layPeople = (() => {
                 const entries = Object.entries(lay).map(([group, percent]) => [group, Math.round(percent * 10) / 10]);
                 const base = Object.fromEntries(entries.map(([group, p]) => [group, Math.floor(p)]));
@@ -1562,7 +1562,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     if(!hash) return;
     if(hash==='enfj-case'){
       setEnfjOpen(true);
-      const target=document.getElementById('enfj-core-finding')||document.getElementById('discovery-section');
+      const target=document.getElementById('enfj-core-finding');
       if(target) requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'auto'}));
       return;
     }
