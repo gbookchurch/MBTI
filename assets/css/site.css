@@ -148,7 +148,7 @@ h1 span{white-space:nowrap}
 .profile-share-status:empty{display:none}
 
 /* 核心發現 */
-.mz-findings{background:var(--paper) linear-gradient(#fbfbf8,#e6f0e4 45%,#cfe1cc);--line:#23211e26}
+.mz-findings{background:var(--paper) linear-gradient(#fbfbf8,#f4f2ee 45%,#e6e2dc);--line:#23211e26}
 .mz-findings h3+p,.mz-top p{color:var(--soft)}
 .mz-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center;margin-top:16px}
 .mz-top h3{font-size:clamp(24px,2.5vw,32px);line-height:1.4;margin-bottom:16px}
@@ -191,8 +191,7 @@ h1 span{white-space:nowrap}
 .enfj-note{display:grid;gap:12px}
 
 /* 16 型排行榜 */
-.rank-compare-section{background:var(--paper) linear-gradient(#fcdfc6,#fdf0e3 260px,#fbfbf800 560px)}
-.rank-compare-section:not(.is-collapsed){background-image:linear-gradient(#fcdfc6,#fdf0e3 160px,#fbfbf8 320px)}
+.rank-compare-section{background:var(--paper)}
 .mz-podium{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .mz-podium>div>b{display:block;padding-bottom:8px;border-bottom:1px solid var(--ink)}
 .mz-podium li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4}
