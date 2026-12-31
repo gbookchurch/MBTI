@@ -1,12 +1,12 @@
 /* 分享圖：人物護照（1080×1920） */
 (() => {
   const FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif';
-  const INK = '#23211e', LIGHT = '#fffdf6', PAPER = '#fbfbf8', SOFT = '#5a544c', GOLD = '#d6b66a', CLAY = '#96432a', GREEN = '#2f5a49', NIGHT = '#24483a', GROUND = '#c0623c';
+  const INK = '#23211e', LIGHT = '#fffdf6', PAPER = '#fbfbf8', SOFT = '#5a544c', GOLD = '#edc96e';
   const ROOM = {
-    NT: { wall: NIGHT, ground: GOLD, text: LIGHT, mark: NIGHT },
-    NF: { wall: GREEN, ground: GROUND, text: LIGHT, mark: GREEN },
-    SJ: { wall: GOLD, ground: NIGHT, text: INK, mark: CLAY },
-    SP: { wall: CLAY, ground: GOLD, text: LIGHT, mark: CLAY }
+    NT: { wall: ['#1f4034', '#4d7a64'], text: LIGHT, mark: '#4d7a64' },
+    NF: { wall: ['#456f58', '#9ab598'], text: LIGHT, mark: '#7c9a7d' },
+    SJ: { wall: [GOLD, '#f8e6b4'], text: INK, mark: '#e9a04f' },
+    SP: { wall: ['#c9553a', '#e9a04f'], text: LIGHT, mark: '#dc684c' }
   };
   // 中文字型的彎撇號是全形寬，畫英文時改用直撇號。
   const plain = s => String(s || '').replace(/[‘’]/g, "'");
@@ -40,27 +40,24 @@
     return { ctx, font, box, text, wrap, block, stand, done };
   }
 
-  async function passport(type, { profile, art, group, stamp }) {
-    const b = board(1080, 1920), { ctx } = b, room = ROOM[group] || ROOM.NT, X = 72;
-    b.box(0, 0, 1080, 1100, room.wall); b.box(0, 940, 1080, 160, room.ground); b.box(0, 1100, 1080, 820, PAPER);
+  async function passport(type, { profile, art, group }) {
+    const b = board(1080, 1920), room = ROOM[group] || ROOM.NT, X = 72;
+    const wall = b.ctx.createLinearGradient(0, 420, 0, 1100); room.wall.forEach((v, i) => wall.addColorStop(i, v));
+    b.box(0, 0, 1080, 1100, wall); b.box(0, 1100, 1080, 820, PAPER);
     b.text('教會 MBTI 圖鑑', X, 112, 36, 700, room.text); b.text('人物護照', 1008, 112, 36, 700, room.text, 'right');
     b.text(type, X - 8, 330, 210, 900, room.text);
     const long = [...profile.character].length > 5;
     b.text(profile.character, X, 444, long ? 72 : 88, 900, room.text);
     b.text(profile.title, X, 516, 42, 500, room.text);
-    await b.stand(art, 724, 1040, 640, 700);
+    await b.stand(art, 724, 1108, 700, 760);
 
-    // 職人章
-    ctx.save(); ctx.translate(890, 1254); ctx.rotate(-.12); ctx.strokeStyle = room.mark; ctx.globalAlpha = .9;
-    ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, 122, 0, 7); ctx.stroke();
-    ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 107, 0, 7); ctx.stroke();
-    b.text(stamp, 0, 6, 36, 900, room.mark, 'center'); b.text(type, 0, 52, 32, 700, room.mark, 'center'); b.text('教會小本本', 0, -46, 24, 700, room.mark, 'center');
-    ctx.restore();
-
-    let y = b.block(b.wrap(profile.tags, 46, 900, 640), X, 1200, 46, 900, INK, 60);
-    const traits = String(profile.strengths || '').split(/[；。]/).map(s => s.trim()).filter(Boolean).slice(0, 2).join('，') + '。';
-    y = b.block(b.wrap(traits, 32, 400, 640).slice(0, 3), X, y + 8, 32, 400, INK, 48);
-    b.block(b.wrap(profile.intro, 36, 400, 936).slice(0, 4), X, Math.max(y + 34, 1430), 36, 400, SOFT, 54);
+    // 文字整塊放在圖與指數之間的正中
+    const tags = b.wrap(profile.tags, 58, 900, 936), intro = b.wrap(profile.intro, 38, 400, 936).slice(0, 4);
+    const traits = b.wrap(String(profile.strengths || '').split(/[；。]/).map(s => s.trim()).filter(Boolean).slice(0, 2).join('，') + '。', 36, 400, 936).slice(0, 2);
+    let y = 1100 + (512 - tags.length * 74 - traits.length * 54 - 36 - intro.length * 58) / 2 + 58;
+    y = b.block(tags, X, y, 58, 900, INK, 74);
+    y = b.block(traits, X, y - 4, 36, 400, INK, 54);
+    b.block(intro, X, y + 36, 38, 400, SOFT, 58);
 
     [['信仰狂熱', profile.faith], ['EQ', profile.eq], ['孤獨指數', profile.lonely]].forEach(([name, value], i) => {
       const x = X + i * 324, w = 288, n = Math.max(0, Math.min(10, parseFloat(value) || 0));

@@ -620,17 +620,11 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
         function getProfileShareUrl(type) {
             return `${PROFILE_SITE_URL}?type=${encodeURIComponent(type)}#mbti-lookup`;
         }
-        const PROFILE_STAMP_META = {
-            SJ: { titleZh: '服事總務組' },
-            NF: { titleZh: '陪伴關懷組' },
-            SP: { titleZh: '現場機動組' },
-            NT: { titleZh: '事工策劃組' }
-        };
         async function makeProfilePassportImage(type) {
             const profile = MBTI_PROFILE_MASTER[type];
             if (!profile) throw new Error('missing profile');
             const group = getTemperamentGroup(type);
-            return window.MZ_SHARE.passport(type, { profile, group, art: getCharacterArt(profile.character), stamp: (PROFILE_STAMP_META[group] || PROFILE_STAMP_META.NT).titleZh });
+            return window.MZ_SHARE.passport(type, { profile, group, art: getCharacterArt(profile.character) });
         }
         async function shareProfilePassport(type) {
             const profile = MBTI_PROFILE_MASTER[type];
