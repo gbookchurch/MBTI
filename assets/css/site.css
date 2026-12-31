@@ -76,3 +76,6 @@ img[src*="assets/characters/"],
 #final-cta .final-project-card:hover{transform:translateY(-2px);border-color:rgba(247,244,236,.30);background:rgba(255,255,255,.10);}
 #final-cta .final-project-card:focus-visible{outline:3px solid #D6B66A;outline-offset:3px;}
 @media(max-width:680px){#final-cta .final-promo-area{grid-template-columns:1fr;gap:10px;}#final-cta .final-promo-sticker{grid-column:auto;}#final-cta .final-project-card{min-height:122px;padding:16px;border-radius:16px;}#final-cta .final-project-card strong{font-size:1rem;}#final-cta .final-project-cta{margin-top:10px;}}
+
+#final-cta .final-project-faithmap::before{background:linear-gradient(145deg,rgba(62,88,104,.95),rgba(74,98,100,.80));}
+#final-cta .final-project-psalm::before{background:linear-gradient(145deg,rgba(128,98,40,.95),rgba(104,82,52,.85));}
