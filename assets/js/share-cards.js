@@ -1,4 +1,4 @@
-/* 分享圖：人物護照、牧養直覺紀錄（1080×1920）與點歌卡（1080×1350） */
+/* 分享圖：人物護照（1080×1920） */
 (() => {
   const FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif';
   const INK = '#23211e', LIGHT = '#fffdf6', PAPER = '#fbfbf8', SOFT = '#5a544c', GOLD = '#d6b66a', CLAY = '#96432a', GREEN = '#2f5a49', NIGHT = '#24483a', GROUND = '#c0623c';
@@ -8,7 +8,7 @@
     SJ: { wall: GOLD, ground: NIGHT, text: INK, mark: CLAY },
     SP: { wall: CLAY, ground: GOLD, text: LIGHT, mark: CLAY }
   };
-  // 中文字型的彎撇號是全形寬，畫英文歌名時改用直撇號。
+  // 中文字型的彎撇號是全形寬，畫英文時改用直撇號。
   const plain = s => String(s || '').replace(/[‘’]/g, "'");
   const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
@@ -72,49 +72,5 @@
     return b.done();
   }
 
-  async function song(type, d, art) {
-    const b = board(1080, 1350), { ctx } = b, X = 64, T = 520, max = 496;
-    b.box(0, 0, 1080, 1350, CLAY); b.box(0, 1040, 1080, 310, GOLD);
-    // 唱片
-    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(880, 150, 300, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#46413b'; ctx.lineWidth = 3; for (let r = 130; r < 290; r += 26) { ctx.beginPath(); ctx.arc(880, 150, r, 0, 7); ctx.stroke(); }
-    ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(880, 150, 98, 0, 7); ctx.fill(); ctx.fillStyle = CLAY; ctx.beginPath(); ctx.arc(880, 150, 14, 0, 7); ctx.fill();
-    b.text('《教會小本本》點一首歌給', X - 14, 104, 34, 700, LIGHT); b.text(type, X - 6, 250, 150, 900, LIGHT);
-    b.text(d.character, X, 340, 64, 900, LIGHT);
-    await b.stand(art, 262, 1130, 420, 700);
-
-    let size = 78, title;
-    do { size -= 6; title = b.wrap(d.song, size, 900, max); } while (size > 48 && title.length > 3);
-    const artist = b.wrap(d.artist, 36, 500, max).slice(0, 2), line = b.wrap(d.tagline, 38, 700, max).slice(0, 4), lead = size * 1.16;
-    let y = 990 - (title.length * lead + artist.length * 48 + 44 + line.length * 56) + size;
-    y = b.block(title, T, y, size, 900, LIGHT, lead); y = b.block(artist, T, y - size + 44, 36, 500, LIGHT, 48);
-    b.block(line, T, y + 44, 38, 700, '#f3e7c8', 56);
-    b.text('你的那首是哪一首？', T, 1180, 44, 900, INK); b.text('教會 MBTI 圖鑑，16 型各有一首歌', T, 1232, 31, 500, INK); b.text('gbookchurch.github.io/MBTI', T, 1278, 28, 400, INK);
-    return b.done();
-  }
-  // rows：{ tab, desc, signal, instinct, role, character, art }
-  async function pastor(rows) {
-    const b = board(1080, 1920), X = 72, T = 292, max = 716, H = 268, top = 312;
-    const bands = [[NIGHT, LIGHT], [GOLD, INK], [GREEN, LIGHT], ['#f3e7c8', INK], [CLAY, LIGHT]];
-    b.box(0, 0, 1080, 1920, PAPER);
-    b.text('教會 MBTI 圖鑑', X, 92, 34, 700, INK); b.text('人物小劇場', 1008, 92, 34, 700, INK, 'right');
-    b.text('我的牧養直覺紀錄', X - 4, 202, 92, 900, INK);
-    b.text('遇到五個不同的狀況，我第一個想到什麼？', X, 264, 34, 400, SOFT);
-    for (const [i, r] of rows.entries()) {
-      const y = top + i * H, [wall, ink] = bands[i];
-      b.box(0, y, 1080, H, wall);
-      await b.stand(r.art, 160, y + 214, 200, 192); b.text(r.character, 160, y + 250, 26, 700, ink, 'center');
-      b.text(r.tab, T, y + 60, 42, 900, ink); b.text(r.signal.replace(/x/gi, '●'), 1008, y + 60, 38, 900, ink, 'right');
-      let size = 40, lines;
-      do { size -= 2; lines = b.wrap(r.desc, size, 400, max); } while (lines.length > 2 && size > 26);
-      b.block(lines, T, y + 112, size, 400, ink, 45);
-      b.text(`先想到：${r.instinct}`, T, y + 226, 32, 700, ink); b.text(r.role, 1008, y + 226, 28, 500, ink, 'right');
-    }
-    b.text('五題選起來不像同一種人，也很正常。', X, 1728, 40, 900, INK);
-    b.text('這五題看的是你第一個想到什麼，不會把你歸成某一種牧者。', X, 1780, 30, 400, SOFT);
-    b.text('● 是這一題看不出來的字母，人物是最接近的聖經人物。', X, 1822, 30, 400, SOFT);
-    b.text('《教會小本本》 gbookchurch.github.io/MBTI', X - 14, 1872, 28, 400, SOFT);
-    return b.done();
-  }
-  window.MZ_SHARE = { passport, song, pastor };
+  window.MZ_SHARE = { passport };
 })();

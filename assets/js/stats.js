@@ -483,7 +483,7 @@
     optionsEl.replaceChildren(...question.options.map(opt => makeOption(opt,true,letter,answerLetter)));
     renderReveal(question,letter);
     nextBtn.hidden = false;
-    nextBtn.textContent = index === questions.length - 1 ? '看我的結果 →' : '下一題 →';
+    nextBtn.textContent = index === questions.length - 1 ? '看我的結果' : '下一題';
   }
   function renderQuestion(){
     const question = questions[index];
@@ -498,7 +498,7 @@
     if (answered) renderReveal(question,guessedLetter);
     else { reveal.hidden = true; reveal.replaceChildren(); }
     nextBtn.hidden = !answered;
-    nextBtn.textContent = index === questions.length - 1 ? '看我的結果 →' : '下一題 →';
+    nextBtn.textContent = index === questions.length - 1 ? '看我的結果' : '下一題';
     stage.hidden = false;
     final.hidden = true;
   }
@@ -530,13 +530,13 @@
     final.innerHTML = `
       <small>你的猜題成績</small>
       <h4>${title}</h4>
-      <div class="pastor-final-score">${score}<span style="font-size:.34em;font-weight:800;color:#80665A"> / 12</span></div>
+      <div class="pastor-final-score">${score}<span> / 12</span></div>
       <p>${copy}</p>
       <p class="pastor-guess-final-reflection">分數不重要，下次遇到你的牧者，可以直接問問他會怎麼選。</p>
       <div class="pastor-guess-final-actions">
-        <button type="button" data-restart>再猜一次</button>
-        <button class="is-secondary" type="button" data-share-score>分享我的分數</button>
-        <button class="is-secondary" type="button" data-open-stats>看牧者的完整統計</button>
+        <button class="mz-btn" type="button" data-restart>再猜一次</button>
+        <button class="mz-btn is-quiet" type="button" data-share-score>分享我的分數</button>
+        <button class="mz-btn is-quiet" type="button" data-open-stats>看牧者的完整統計</button>
       </div>`;
     final.querySelector('[data-restart]')?.addEventListener('click', restart);
     final.querySelector('[data-share-score]')?.addEventListener('click', shareScore);

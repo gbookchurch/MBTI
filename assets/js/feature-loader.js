@@ -1,32 +1,12 @@
 (() => {
   const FEATURES = {
-    'mbti-lookup': 'profile',
     'ranking-compare': 'ranking',
-    'question-stats-section': 'stats',
-    'temperament-section': 'theater',
-    'song-dedication-section': 'song'
+    'question-stats-section': 'stats'
   };
 
   const loaded = new Set();
   const loading = new Map();
 
-
-  function warmCharacterImages(){
-    if(document.querySelector('link[data-character-warmup]')) return;
-    const first = [
-      'assets/characters/peter.webp',
-      'assets/characters/paul.webp',
-      'assets/characters/david.webp'
-    ];
-    first.forEach((href, i) => {
-      const link = document.createElement('link');
-      link.rel = 'prefetch';
-      link.as = 'image';
-      link.href = href;
-      link.dataset.characterWarmup = String(i + 1);
-      document.head.appendChild(link);
-    });
-  }
 
   function srcFor(name){
     return `assets/js/${name}.js`;
@@ -80,7 +60,7 @@
     if(!section) return;
 
     // 使用者碰到／滑鼠移入抽屜時就先抓檔案，真正展開時才執行。
-    const intent = () => { preload(name); if(name==='profile'||name==='ranking'||name==='theater'||name==='song') warmCharacterImages(); };
+    const intent = () => preload(name);
     section.addEventListener('pointerenter', intent, {passive:true, once:true});
     section.addEventListener('pointerdown', intent, {passive:true, once:true});
     section.addEventListener('focusin', intent, {passive:true, once:true});
@@ -122,7 +102,6 @@
     });
   }
 
-  window.loadMbtiFeature = load;
   loadFromHash();
   window.addEventListener('hashchange', loadFromHash);
 })();

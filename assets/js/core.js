@@ -397,14 +397,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             badge.textContent = TEMPERAMENT_LABELS[group] || '…';
             badge.className = `lookup-temperament-badge${group ? ` temperament-badge-${group.toLowerCase()}` : ''}`;
         }
-        function calculateTemperaments(role) {
-            const data = getDataset(role);
-            const total = Object.values(data).reduce((sum,item) => sum + item.count, 0);
-            return Object.fromEntries(Object.entries(TEMPERAMENTS).map(([group,types]) => {
-                const count = types.reduce((sum,type) => sum + (data[type] ? data[type].count : 0), 0);
-                return [group, total ? count / total * 100 : 0];
-            }));
-        }
         function formatPercentPoint(value) {
             if (Math.abs(value) < 0.05) return '0.0';
             const sign = value > 0 ? '+' : '−';
@@ -439,20 +431,11 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             }
             requestAnimationFrame(step);
         }
-        function getRarityStars(percent) {
-            const values = MBTI_TYPES
-                .map((type) => mbtiData[type]?.lay?.percent)
-                .filter(Number.isFinite);
-            if (!values.length || !Number.isFinite(percent)) return '☆☆☆☆☆';
-            const higherCount = values.filter((value) => value > percent).length;
-            const stars = Math.min(5, Math.floor(higherCount * 5 / values.length) + 1);
-            return '★'.repeat(stars) + '☆'.repeat(5 - stars);
-        }
         function getResultUrl(type) {
             const url = new URL(window.location.href);
             url.searchParams.set('type', type);
-            // 換了人格，網址裡原本的點歌也跟著換，重新整理才不會對不上。
-            if (url.searchParams.has('song')) url.searchParams.set('song', type);
+            // 點歌和小劇場已停用，舊參數不再帶進新的分享網址。
+            url.searchParams.delete('song'); url.searchParams.delete('pastor');
             return url.toString();
         }
         function updateUrlType(type) {
@@ -466,27 +449,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             Object.entries(fields).forEach(([field,[target,formatter]]) => {
                 animateNumber(document.querySelector(`[data-field="${field}"]`), target, { formatter });
             });
-        }
-        function renderLookupCharacterArt(role, character) {
-            const card = document.getElementById(`lookup-${role}-card`);
-            const figure = document.querySelector(`[data-role-art="${role}"]`);
-            const img = document.querySelector(`[data-role-art-img="${role}"]`);
-            const src = getCharacterArt(character);
-            const show = Boolean(src && figure && img && card);
-            if (show) {
-                img.src = src;
-                img.alt = '';
-                figure.dataset.character = character;
-                img.dataset.character = character;
-                figure.hidden = false;
-                figure.setAttribute('aria-hidden', 'true');
-            } else if (figure) {
-                figure.hidden = true;
-                figure.removeAttribute('data-character');
-                figure.setAttribute('aria-hidden', 'true');
-                if (img) { img.removeAttribute('src'); img.removeAttribute('data-character'); img.alt = ''; }
-            }
-            if (card) card.classList.toggle('has-character-art', show);
         }
         function makeRankCharacterThumb(character) {
             const src = getCharacterArt(character);
@@ -613,37 +575,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             }
             if (card) card.classList.toggle('has-art', show);
         }
-        const mobileLookupSheetMedia = window.matchMedia('(max-width: 768px)');
-        let lastLookupTrigger = null;
-        function openMobileLookupSheet(trigger = null) {
-            if (!mobileLookupSheetMedia.matches) return;
-            const result = document.getElementById('mbti-lookup-result');
-            const backdrop = document.getElementById('lookup-sheet-backdrop');
-            const closeButton = document.getElementById('lookup-sheet-close');
-            if (!result || result.hidden) return;
-            lastLookupTrigger = trigger || document.querySelector('#mbti-lookup .mbti-option[aria-pressed="true"]');
-            result.setAttribute('aria-modal', 'true');
-            result.classList.add('mobile-sheet-open');
-            if (backdrop) backdrop.hidden = false;
-            document.body.classList.add('lookup-sheet-active');
-            window.requestAnimationFrame(() => {
-                try { closeButton?.focus({ preventScroll: true }); } catch (error) { closeButton?.focus(); }
-            });
-        }
-        function closeMobileLookupSheet({ restoreFocus = true } = {}) {
-            const result = document.getElementById('mbti-lookup-result');
-            const backdrop = document.getElementById('lookup-sheet-backdrop');
-            if (!result) return;
-            result.classList.remove('mobile-sheet-open');
-            result.setAttribute('aria-modal', 'false');
-            if (backdrop) backdrop.hidden = true;
-            document.body.classList.remove('lookup-sheet-active');
-            if (restoreFocus && lastLookupTrigger) {
-                window.setTimeout(() => {
-                    try { lastLookupTrigger.focus({ preventScroll: true }); } catch (error) { lastLookupTrigger.focus(); }
-                }, prefersReducedMotion.matches ? 0 : 220);
-            }
-        }
         function renderProfileList(field, text) {
             const host = document.querySelector(`[data-field="${field}"]`);
             if (!host) return;
@@ -739,9 +670,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             const entry = mbtiData[type];
             const master = MBTI_PROFILE_MASTER[type];
             if (!entry?.lay || !entry?.pastor || !master) return false;
-            document.querySelectorAll('.mbti-option').forEach((button) => {
-                button.setAttribute('aria-pressed', button.dataset.type === type ? 'true' : 'false');
-            });
             const profile = MBTI_PROFILE_EXTRAS[type] || { reps: [] };
             const result = document.getElementById('mbti-lookup-result');
             const group = getTemperamentGroup(type);
@@ -791,21 +719,12 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             if (announcer) {
                 announcer.textContent = `${type} 的聖經人物是${master.character}，檔案已經打開。`;
             }
-            if (options.updateUrl !== false) { window.__mbtiPicked = type; updateUrlType(type); }
+            if (options.updateUrl !== false) { updateUrlType(type); }
             document.dispatchEvent(new CustomEvent('mbti:type', { detail: { type } }));
             document.title = `${type}｜教會 MBTI 圖鑑`;
-            // 手機不再跳出底部抽屜，直接留在頁面閱讀；點選後只把結果帶到視線附近。
-            if (mobileLookupSheetMedia.matches && options.updateUrl !== false && options.scrollResult !== false) {
-                window.requestAnimationFrame(() => {
-                    result?.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-                });
-            }
             return true;
         }
         function initMbtiLookup() {
-            document.querySelectorAll('.mbti-option').forEach((button) => {
-                button.addEventListener('click', () => renderMbtiResult(button.dataset.type, { trigger: button }));
-            });
             document.getElementById('profile-passport-share')?.addEventListener('click', () => {
                 const type = document.getElementById('mbti-lookup-result')?.dataset.currentType;
                 if (type) shareProfilePassport(type);
@@ -822,28 +741,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
                     if (status) status.textContent = url;
                 }
             });
-            document.getElementById('profile-see-others')?.addEventListener('click', () => {
-                document.querySelector('#mbti-lookup .mbti-picker')?.scrollIntoView({
-                    behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
-                    block: 'center'
-                });
-            });
-            document.getElementById('profile-mobile-switch')?.addEventListener('click', () => {
-                document.querySelector('#mbti-lookup .mbti-entry-counter')?.scrollIntoView({
-                    behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
-                    block: 'start'
-                });
-            });
-            document.getElementById('lookup-sheet-close')?.addEventListener('click', () => closeMobileLookupSheet());
-            document.getElementById('lookup-sheet-backdrop')?.addEventListener('click', () => closeMobileLookupSheet());
-            document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape' && document.getElementById('mbti-lookup-result')?.classList.contains('mobile-sheet-open')) {
-                    closeMobileLookupSheet();
-                }
-            });
-            mobileLookupSheetMedia.addEventListener?.('change', (event) => {
-                if (!event.matches) closeMobileLookupSheet({ restoreFocus: false });
-            });
             const rawType=new URLSearchParams(window.location.search).get('type');
             const initialType=rawType ? rawType.trim().toUpperCase() : '';
             if (MBTI_TYPES.includes(initialType) && renderMbtiResult(initialType,{updateUrl:false})) {
@@ -851,26 +748,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             } else {
                 document.title=BASE_TITLE;
             }
-        }
-        function initTemperamentCharacterLookup() {
-            document.querySelectorAll('#temperament-section [data-lookup-type]').forEach((button) => {
-                button.addEventListener('click', () => {
-                    const type = (button.dataset.lookupType || '').toUpperCase();
-                    if (!MBTI_TYPES.includes(type)) return;
-                    renderMbtiResult(type);
-                    const targetButton = document.querySelector(`#mbti-lookup .mbti-option[data-type="${type}"]`);
-                    const lookupSection = document.getElementById('mbti-lookup');
-                    const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
-                    if (lookupSection) {
-                        lookupSection.scrollIntoView({ behavior, block: 'start' });
-                    }
-                    window.setTimeout(() => {
-                        if (targetButton) {
-                            try { targetButton.focus({ preventScroll: true }); } catch (error) { targetButton.focus(); }
-                        }
-                    }, prefersReducedMotion.matches ? 0 : 320);
-                });
-            });
         }
         function initInteractiveRankCards() {
             document.querySelectorAll('.mbti-card, .pastor-rank-card').forEach((card) => {
@@ -1016,44 +893,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             };
             document.querySelectorAll('[data-myth]').forEach((node) => { if (values[node.dataset.myth]!=null) node.textContent=values[node.dataset.myth]; });
         }
-        function renderTemperaments() {
-            const lay = calculateTemperaments('lay');
-            const layData = getDataset('lay');
-            const layTotal = Object.values(layData).reduce((sum, item) => sum + item.count, 0);
-            document.querySelectorAll('[data-temperament-total]').forEach((node) => {
-                node.textContent = layTotal.toLocaleString('zh-TW');
-            });
-            // v311：100 人縮影用最大餘數法分配，四群合計固定 100 人，且與畫面顯示的一位小數比例一致（依目前一位小數比例以最大餘數法分配）。
-            const layPeople = (() => {
-                const entries = Object.entries(lay).map(([group, percent]) => [group, Math.round(percent * 10) / 10]);
-                const base = Object.fromEntries(entries.map(([group, p]) => [group, Math.floor(p)]));
-                let remain = 100 - Object.values(base).reduce((sum, n) => sum + n, 0);
-                entries.slice().sort((a, b) => (b[1] - Math.floor(b[1])) - (a[1] - Math.floor(a[1])))
-                    .forEach(([group]) => { if (remain > 0) { base[group] += 1; remain -= 1; } });
-                return base;
-            })();
-            Object.entries(lay).forEach(([group, percent]) => {
-                document.querySelectorAll(`[data-temperament-summary-people="${group}"]`).forEach((node) => {
-                    node.textContent = layPeople[group];
-                });
-                document.querySelectorAll(`[data-temperament-summary-percent="${group}"]`).forEach((node) => {
-                    node.textContent = percent.toFixed(1);
-                });
-            });
-            document.querySelectorAll('[data-temperament]').forEach((box) => {
-                const group = box.dataset.temperament;
-                const percent = lay[group];
-                const layNode = box.querySelector('[data-share="lay"]');
-                const layPeopleNode = box.querySelector('[data-share-people="lay"]');
-                const ratioNode = box.querySelector('[data-share-ratio="lay"]');
-                if (layNode) layNode.textContent = percent.toFixed(1);
-                if (layPeopleNode) layPeopleNode.textContent = layPeople[group];
-                if (ratioNode && percent > 0) {
-                    const denominator = Math.max(2, Math.round(100 / percent));
-                    ratioNode.textContent = `大約每 ${denominator} 人就有 1 位`;
-                }
-            });
-        }
         function renderEnfj() {
             const entry=mbtiData.ENFJ;
             if (!entry) return;
@@ -1069,10 +908,8 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
         initPastorListToggle();
         const dimensions=renderDimensions();
         renderMyths(dimensions);
-        renderTemperaments();
         renderEnfj();
         initMbtiLookup();
-        initTemperamentCharacterLookup();
 
 /* v152-nav-performance-js */
 (() => {
@@ -1140,24 +977,21 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     {slug:'core-findings', target:'discovery-section', title:'核心發現'},
     {slug:'mbti-profile', target:'mbti-lookup', title:'關於我的小檔案'},
     {slug:'ranking', target:'ranking-compare', title:'16 型排行榜'},
-    {slug:'lay-ranking', target:'lay-ranking', title:'平信徒 16 型全排行'},
-    {slug:'pastor-ranking', target:'pastor-ranking', title:'牧者 16 型全排行'},
+    {slug:'lay-ranking', target:'lay-ranking', title:'平信徒 16 型全排行', share:false},
+    {slug:'pastor-ranking', target:'pastor-ranking', title:'牧者 16 型全排行', share:false},
     {slug:'faith-stats', target:'question-stats-section', title:'信仰答題統計'},
-    {slug:'theater', target:'temperament-section', title:'人物小劇場'},
-    {slug:'song', target:'song-dedication-section', title:'為聖經人物點一首歌'},
-    {slug:'final', target:'final-cta', title:'再測一次', share:false}
+    {slug:'final', target:'again', title:'再測一次', share:false}
   ];
   const legacyAliases={
     'discovery-section':'core-findings',
     'mbti-lookup':'mbti-profile',
     'ranking-compare':'ranking',
     'question-stats-section':'faith-stats',
-    'song-dedication-section':'song',
-    'temperament-section':'theater',
     'final-cta':'final'
   };
   function buildUrl(slug){
     const url=new URL(window.location.href);
+    url.searchParams.delete('song'); url.searchParams.delete('pastor');
     url.hash=slug;
     return url.toString();
   }
@@ -1233,8 +1067,8 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     btn.setAttribute('aria-label',`分享「${chapter.title}」章節`);
     btn.textContent='分享這一段';
     btn.addEventListener('click',()=>shareChapter(chapter.slug,chapter.title,btn));
-    const heading=section.querySelector(':scope > .section-title, :scope > h2, h2.section-title, .final-hub-heading h2');
-    if(heading) heading.insertAdjacentElement('beforebegin',btn);
+    const heading=section.querySelector(':scope > .section-title, :scope > h2, h2.section-title');
+    if(heading) heading.insertAdjacentElement('afterend',btn);
     else section.prepend(btn);
   }
   function addEnfjShareButton(){
@@ -1321,7 +1155,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
 (function(){
   const configs={
     'mbti-lookup':{
-      open:'收起我的小檔案',
+      open:'收起檔案',
       closed:'展開'
     },
     'ranking-compare':{
@@ -1331,24 +1165,14 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     'question-stats-section':{
       open:'收起答題統計',
       closed:'展開'
-    },
-    'church-team':{
-      open:'收起組隊',
-      closed:'展開'
-    },
-    'temperament-section':{
-      open:'收起小劇場',
-      closed:'展開'
-    },
-    'song-dedication-section':{
-      open:'收起人格點歌',
-      closed:'展開'
     }
   };
   function setDrawer(id,open,{scroll=false}={}){
     const section=document.getElementById(id);
     const button=document.querySelector(`[data-drawer-toggle="${id}"]`);
     if(!section || !button) return;
+    // 還沒選人格時沒有檔案可以打開，停在選單就好。
+    if(open && id==='mbti-lookup' && !document.getElementById('mbti-lookup-result')?.dataset.currentType) return;
     section.classList.toggle('is-collapsed',!open);
     button.setAttribute('aria-expanded',open?'true':'false');
     const cfg=configs[id];
@@ -1379,15 +1203,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     if(hash==='faith-stats' || hash==='question-stats-section'){
       setDrawer('question-stats-section',true);
     }
-    if(hash==='church-team'){
-      setDrawer('church-team',true);
-    }
-    if(hash==='theater' || hash==='temperament-section'){
-      setDrawer('temperament-section',true);
-    }
-    if(hash==='song' || hash==='song-dedication-section'){
-      setDrawer('song-dedication-section',true);
-    }
   }
   openFromHash();
   window.addEventListener('hashchange',openFromHash);
@@ -1398,9 +1213,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     if(hash==='mbti-profile' || hash==='mbti-lookup') setDrawer('mbti-lookup',true);
     if(hash==='ranking' || hash==='ranking-compare' || hash==='lay-ranking' || hash==='pastor-ranking') setDrawer('ranking-compare',true);
     if(hash==='faith-stats' || hash==='question-stats-section') setDrawer('question-stats-section',true);
-    if(hash==='church-team') setDrawer('church-team',true);
-    if(hash==='theater' || hash==='temperament-section') setDrawer('temperament-section',true);
-    if(hash==='song' || hash==='song-dedication-section') setDrawer('song-dedication-section',true);
   },true);
 })();
 
@@ -1450,18 +1262,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
   });
 })();
 
-/* v283-final-share-cleanup-script */
-(function(){
-  function cleanFinalShare(){
-    document.querySelectorAll('#final-cta .chapter-share-btn.is-section-share').forEach(el=>el.remove());
-  }
-  cleanFinalShare();
-  const target=document.getElementById('final-cta');
-  if(target){
-    new MutationObserver(cleanFinalShare).observe(target,{childList:true,subtree:true});
-  }
-})();
-
 /* v304-idle-hint */
 document.documentElement.classList.add('js-ready');
 if('requestIdleCallback' in window){
@@ -1481,14 +1281,10 @@ if('requestIdleCallback' in window){
     var src = img.getAttribute('src') || '';
     return src.indexOf('assets/characters/') !== -1 ||
       img.id === 'profile-character-img' ||
-      img.id === 'temperament-theater-art' ||
-      img.id === 'pastor-advisor-img' ||
-      img.id === 'song-character-img' ||
       img.id === 'mystery-abraham-lay' ||
       img.id === 'mystery-abraham-pastor' ||
       img.hasAttribute('data-modern-art-img') ||
       img.hasAttribute('data-role-art-img') ||
-      img.closest('.mbti-passport-ghost') ||
       img.closest('.rank-character-thumb');
   }
 
