@@ -21,7 +21,21 @@
   const file = $('mbti-lookup'), cast = $('characters'), casts = [...document.querySelectorAll('[data-cast-type]')];
   const has = t => casts.some(b => b.dataset.castType === t);
   const press = type => casts.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.castType === type)));
-  document.addEventListener('mbti:type', e => press(e.detail.type));
+  const artOf = t => document.querySelector(`[data-cast-type="${t}"] img`);
+  // 用首頁同一組比例，讓每個人在檔案裡也一樣高
+  const stand = (img, t) => { const a = artOf(t); ['--k', '--x', '--y'].forEach(v => img.style.setProperty(v, a.style.getPropertyValue(v))); return a; };
+  function dress(type) {
+    stand($('profile-character-img'), type);
+    const scene = $('profile-scene-img'); scene.src = stand(scene, type).src;
+    const n = Math.max(1, Math.round(mbtiData[type].lay.percent));
+    $('profile-hundred').innerHTML = '<svg viewBox="0 0 250 40">' + Array.from({ length: 100 }, (_, i) => `<circle cx="${Math.floor(i / 4) * 10 + 5}" cy="${i % 4 * 10 + 5}" r="3.6"${i < n ? ' class="on"' : ''}/>`).join('') + '</svg>';
+    document.querySelectorAll('[data-relation]').forEach(card => {
+      const [, t, name] = MBTI_PROFILE_MASTER[type][card.dataset.relation].match(/^(\w{4})\s+([^。]+)。/), img = card.querySelector('img');
+      img.src = stand(img, t).src; card.href = '?type=' + t; card.dataset.to = t;
+      card.querySelector('[data-relation-type]').textContent = t; card.querySelector('[data-relation-name]').textContent = name;
+    });
+  }
+  document.addEventListener('mbti:type', e => { press(e.detail.type); dress(e.detail.type); });
   function openFile(type) {
     renderMbtiResult(type); file.hidden = false;
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -36,6 +50,10 @@
     one.scrollIntoView({ block: 'center', behavior: 'auto' }); one.focus({ preventScroll: true });
   }
   casts.forEach(b => b.addEventListener('click', () => openFile(b.dataset.castType)));
+  document.querySelectorAll('[data-relation]').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); openFile(a.dataset.to);
+  }));
   document.querySelectorAll('[data-close-file]').forEach(b => b.addEventListener('click', closeFile));
   file.addEventListener('keydown', e => { if (e.key === 'Escape') closeFile(); });
   $('profile-see-others').addEventListener('click', () => { go(cast); document.querySelector('.mz-cast-one[aria-pressed=true]')?.focus({ preventScroll: true }); });
@@ -44,7 +62,7 @@
   const type = (new URLSearchParams(location.search).get('type') || '').trim().toUpperCase();
   const fileHash = () => /^#(mbti-profile|mbti-lookup)$/.test(location.hash);
   const other = location.hash && !fileHash() && (/^#(core-findings|ranking|faith-stats|enfj-case|final|final-cta|lay-ranking|pastor-ranking)$/.test(location.hash) || $(location.hash.slice(1)));
-  if (has(type)) { press(type); file.hidden = false; }
+  if (has(type)) { press(type); dress(type); file.hidden = false; }
   const land = () => (file.hidden ? cast : file).scrollIntoView({ block: 'start' });
   if (fileHash() || (has(type) && !other)) { setTimeout(land, 60); addEventListener('load', () => setTimeout(land, 60), { once: true }); }
   addEventListener('hashchange', () => { if (fileHash()) land(); });

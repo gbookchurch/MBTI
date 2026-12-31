@@ -70,9 +70,10 @@
 <small><b data-field="pastor-percent">…</b>% · <span data-field="pastor-character">…</span></small>
 </div>
 <div class="profile-rarity-cell">
-<span>在平信徒裡</span>
+<div><span>在平信徒裡</span>
 <strong>每 100 人約 <b data-field="lay-per100">…</b> 位</strong>
-<small>這次共有 <b data-field="lay-count">…</b> 位</small>
+<small>這次共有 <b data-field="lay-count">…</b> 位</small></div>
+<div aria-hidden="true" class="mz-hundred" id="profile-hundred"></div>
 </div>
 </div>
 </div>
@@ -85,58 +86,45 @@
 </figcaption>
 </figure>
 </section>
-<section aria-labelledby="profile-contribution-title" class="profile-contribution-section">
-<div class="profile-contribution-copy">
+<section aria-labelledby="profile-contribution-title" class="mz-scene">
+<div class="mz-scene-copy">
 <h3 id="profile-contribution-title">教會有你，會有什麼不同</h3>
 <p data-field="profile-contribution"></p>
 <small>這段是我們照人格特質寫的，看看就好，跟能力、恩賜或屬靈程度都沒有關係。</small>
 </div>
+<div aria-hidden="true" class="mz-scene-art"><img alt="" decoding="async" id="profile-scene-img"/></div>
 </section>
-<div class="profile-insight-grid">
-<article class="profile-insight-card profile-insight-strength">
-<h3>你身上的亮點</h3>
-<ul data-field="profile-strengths"></ul>
-</article>
-<article class="profile-insight-card profile-insight-blind">
-<h3>疑似缺點</h3>
-<ul data-field="profile-weaknesses"></ul>
-</article>
-<article class="profile-insight-card profile-insight-relations">
-<h3>你跟誰合得來</h3>
-<div class="profile-relation-row is-friend">
-<span>適合當朋友</span>
-<strong data-field="profile-friend-name">…</strong>
-<p data-field="profile-friend-desc">…</p>
+<div class="mz-traits">
+<article class="mz-trait is-bright"><h3>你身上的亮點</h3><ul data-field="profile-strengths"></ul></article>
+<article class="mz-trait is-maybe"><h3>疑似缺點</h3><ul data-field="profile-weaknesses"></ul></article>
 </div>
-<div class="profile-relation-row is-rival">
-<span>可能不對盤</span>
-<strong data-field="profile-rival-name">…</strong>
-<p data-field="profile-rival-desc">…</p>
-</div>
-</article>
-<article class="profile-insight-card profile-insight-faith">
-<h3>你的信仰氣質</h3>
-<div class="profile-book-line">
-<span>推薦聖經卷書</span>
-<strong data-field="profile-book-inline">…</strong>
-</div>
-<div class="profile-meter-list">
-<div class="profile-meter" data-profile-meter="faith">
-<div><span>信仰狂熱</span><b data-field="profile-faith">…</b></div>
-<i><em></em></i>
-</div>
-<div class="profile-meter" data-profile-meter="eq">
-<div><span>EQ</span><b data-field="profile-eq">…</b></div>
-<i><em></em></i>
-</div>
-<div class="profile-meter" data-profile-meter="lonely">
-<div><span>孤獨指數</span><b data-field="profile-lonely">…</b></div>
-<i><em></em></i>
-</div>
+<section aria-labelledby="profile-faith-title" class="mz-temper">
+<h3 id="profile-faith-title">你的信仰氣質</h3>
+<div class="mz-temper-row">
+<div class="profile-book-line"><span>推薦聖經卷書</span><strong data-field="profile-book-inline">…</strong></div>
+<div class="profile-meter" data-profile-meter="faith"><div><span>信仰狂熱</span><b data-field="profile-faith">…</b></div><i><em></em></i></div>
+<div class="profile-meter" data-profile-meter="eq"><div><span>EQ</span><b data-field="profile-eq">…</b></div><i><em></em></i></div>
+<div class="profile-meter" data-profile-meter="lonely"><div><span>孤獨指數</span><b data-field="profile-lonely">…</b></div><i><em></em></i></div>
 </div>
 <p class="profile-meter-note">這三項來自原本測驗的人物卡，滿分 10 分。看看就好，不是這次調查的統計結果。</p>
-</article>
+</section>
+<section aria-labelledby="profile-relations-title" class="mz-relations">
+<h3 id="profile-relations-title">你跟誰合得來</h3>
+<div class="mz-relation-row">
+<a class="mz-relation is-friend" data-relation="friend" href="#characters">
+<span class="mz-relation-art"><img alt="" decoding="async"/></span>
+<span class="mz-relation-head"><em>適合當朋友</em><b data-relation-type="">…</b><strong data-relation-name="">…</strong></span>
+<span class="mz-relation-desc" data-field="profile-friend-desc">…</span>
+<span class="mz-relation-go">打開這份檔案</span>
+</a>
+<a class="mz-relation is-rival" data-relation="rival" href="#characters">
+<span class="mz-relation-art"><img alt="" decoding="async"/></span>
+<span class="mz-relation-head"><em>可能不對盤</em><b data-relation-type="">…</b><strong data-relation-name="">…</strong></span>
+<span class="mz-relation-desc" data-field="profile-rival-desc">…</span>
+<span class="mz-relation-go">打開這份檔案</span>
+</a>
 </div>
+</section>
 <section class="profile-modern-section">
 <div class="profile-modern-heading">
 <div>

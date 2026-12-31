@@ -1125,7 +1125,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     const host=document.querySelector('[data-field="profile-contribution"]');
     if(!result||!host) return;
     const type=result.dataset.currentType;
-    if(type&&contributions[type]) host.textContent=contributions[type];
+    if(type&&contributions[type]) host.innerHTML=contributions[type].match(/[^，。？：]+[，。？：]*」?/g).flatMap(function(t){return t.length>14?t.split(/(?<=、)/):[t];}).map(function(t){return '<span>'+t+'</span>';}).join('');
   }
   const result=document.getElementById('mbti-lookup-result');
   if(result){
