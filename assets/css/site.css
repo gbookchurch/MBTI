@@ -300,8 +300,11 @@ h1 span{white-space:nowrap}
 .is-top .question-bar-fill{background:var(--who)}
 
 /* 測驗入口：人物站在頁尾上緣 */
-.mz-again{padding:72px var(--x) 0;background:var(--paper) linear-gradient(115deg,#fdf3d6,#fbd9c6);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
-.mz-again>div:first-child{padding-bottom:72px}
+.mz-again{padding:72px var(--x);background:#f1f0ed linear-gradient(#f8f8f6,#eae9e5);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.mz-again .mz-btn{background:var(--sage);border-color:var(--sage);color:var(--ink)}
+.mz-again .mz-btn:hover{background:#8fac90;border-color:#8fac90}
+.mz-again .mz-btn.is-quiet{background:var(--coral);border-color:var(--coral)}
+.mz-again .mz-btn.is-quiet:hover{background:#e67d63;border-color:#e67d63}
 .mz-again h2{font-size:min(7.4vw,32px)}
 .mz-again p{margin-top:8px;font-size:18px}
 .mz-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -419,7 +422,7 @@ h1{font-size:clamp(40px,12.6vw,56px)}
 .question-stats-highlights{gap:24px 20px;margin-bottom:32px}.question-highlight-number{font-size:28px}
 .question-tablist{grid-template-columns:repeat(6,1fr)}
 .question-bar-meta{display:block}.question-bar-value{margin:4px 0 0 32px}
-.mz-again{grid-template-columns:1fr;gap:32px;padding-top:56px}.mz-again>div:first-child{padding-bottom:0}
+.mz-again{grid-template-columns:1fr;gap:40px;padding-block:56px}
 .mz-again-art{--h:min(150px,41vw);justify-content:center}.mz-again-art img:nth-child(3){display:block}
 .mz-again .mz-btn{flex:1 1 0;padding-inline:8px;white-space:nowrap}
 .mz-foot{padding-top:48px}
