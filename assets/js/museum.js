@@ -24,6 +24,16 @@
   const artOf = t => document.querySelector(`[data-cast-type="${t}"] img`);
   // 用首頁同一組比例，讓每個人在檔案裡也一樣高
   const stand = (img, t) => { const a = artOf(t); ['--k', '--x', '--y'].forEach(v => img.style.setProperty(v, a.style.getPropertyValue(v))); return a; };
+  // 合得來與近代人物的四張圖：每張原圖留白不同，照人物實際範圍 [左, 上, 寬, 高, 圖片長寬比] 換算，讓四個看起來一樣大
+  const DRAWN = {"abraham.webp":[0.212,0.066,0.6,0.906,0.75],"barnabas.webp":[0.169,0.042,0.744,0.948,0.75],"character-4064374254.webp":[0.05,0.028,0.9,0.962,0.75],"daniel.webp":[0.025,0.009,0.95,0.981,0.75],"david.webp":[0.212,0.014,0.644,0.972,0.75],"jacob.webp":[0.106,0.005,0.75,0.986,0.743],"john.webp":[0.05,0.052,0.938,0.939,0.75],"martha.webp":[0.181,0.052,0.637,0.883,0.75],"moses.webp":[0.225,0.052,0.675,0.887,0.75],"nehemiah.webp":[0.119,0.023,0.756,0.962,0.75],"paul.webp":[0.15,0.014,0.688,0.977,0.75],"peter.webp":[0.194,0.014,0.588,0.972,0.75],"ruth.webp":[0.188,0.075,0.619,0.911,0.75],"samaritan-woman.webp":[0.125,0.037,0.706,0.938,1.0],"samson.webp":[0.069,0.009,0.856,0.981,0.75],"thomas.webp":[0.181,0.028,0.606,0.958,0.75],"img-024f3c397dbc.webp":[0.231,0.106,0.537,0.819,1.0],"img-0bf6c84ceb8e.webp":[0.156,0.069,0.662,0.906,1.0],"img-1d29dcd593fe.webp":[0.175,0.094,0.656,0.838,1.0],"img-1e3dec652640.webp":[0.169,0.087,0.669,0.863,1.0],"img-257cfa19a751.webp":[0.181,0.138,0.662,0.825,1.0],"img-29fe5a58ad5a.webp":[0.2,0.044,0.581,0.912,1.0],"img-2b2e88c7ea23.webp":[0.163,0.056,0.694,0.919,1.0],"img-2b8bf317e619.webp":[0.144,0.037,0.694,0.919,1.0],"img-2d4bba9f29b4.webp":[0.094,0.062,0.775,0.912,1.0],"img-3cf97f45ecab.webp":[0.263,0.075,0.519,0.881,1.0],"img-4b6665c5775b.webp":[0.2,0.125,0.6,0.787,1.0],"img-4ff68b32385d.webp":[0.2,0.094,0.619,0.863,1.0],"img-588e1a52f1c4.webp":[0.25,0.087,0.5,0.787,1.0],"img-5948acf03c23.webp":[0.175,0.094,0.625,0.863,1.0],"img-60f239c066de.webp":[0.169,0.081,0.575,0.838,1.0],"img-709ceb198f94.webp":[0.025,0.014,0.95,0.972,0.567],"img-71cbb47b7028.webp":[0.2,0.069,0.613,0.906,1.0],"img-72b47716416a.webp":[0.219,0.094,0.562,0.863,1.0],"img-7bb5e0b53b03.webp":[0.181,0.069,0.613,0.906,1.0],"img-8822065d8030.webp":[0.163,0.044,0.706,0.919,1.0],"img-8e2268254461.webp":[0.125,0.087,0.75,0.875,1.0],"img-8f34e4e5ab16.webp":[0.181,0.062,0.613,0.894,1.0],"img-911da923d526.webp":[0.287,0.037,0.469,0.925,1.0],"img-af178a6b384b.webp":[0.2,0.087,0.594,0.881,1.0],"img-afa2ffa877e9.webp":[0.169,0.037,0.662,0.919,1.0],"img-bfafbd05d390.webp":[0.188,0.037,0.631,0.925,1.0],"img-c8e78cc288ae.webp":[0.163,0.131,0.7,0.819,1.0],"img-d407d5aa0efd.webp":[0.2,0.1,0.581,0.825,1.0],"img-dc4df8222efb.webp":[0.2,0.044,0.6,0.912,1.0],"img-e28545ee23ae.webp":[0.181,0.075,0.637,0.894,1.0],"img-e2bb8facadd3.webp":[0.25,0.1,0.5,0.825,1.0],"img-e906828bcee3.webp":[0.025,0.018,0.95,0.964,0.725],"img-ebdf65720064.webp":[0.131,0.062,0.644,0.887,1.0],"img-ec2dfaa37188.webp":[0.163,0.044,0.675,0.912,1.0],"img-efb7e96195b0.webp":[0.281,0.075,0.512,0.863,1.0],"img-f02085fb4bc2.webp":[0.15,0.094,0.7,0.863,1.0]};
+  function even(img) {
+    const d = DRAWN[(img.getAttribute('src') || '').split('/').pop()]; if (!d) return;
+    const [l, t, w, h, ratio] = d, r = w * ratio / h, tall = 1.14;
+    const high = Math.min(.82 / Math.sqrt(r), tall, 1 / r), wide = high * r / w;
+    img.style.setProperty('--iw', wide.toFixed(3));
+    img.style.setProperty('--il', ((1 - high * r) / 2 - l * wide).toFixed(3));
+    img.style.setProperty('--it', ((tall - high) / 2 - t * wide / ratio).toFixed(3));
+  }
   function dress(type) {
     stand($('profile-character-img'), type);
     const scene = $('profile-scene-img'); scene.src = stand(scene, type).src;
@@ -31,9 +41,10 @@
     $('profile-hundred').innerHTML = '<svg viewBox="0 0 250 40">' + Array.from({ length: 100 }, (_, i) => `<circle cx="${Math.floor(i / 4) * 10 + 5}" cy="${i % 4 * 10 + 5}" r="3.6"${i < n ? ' class="on"' : ''}/>`).join('') + '</svg>';
     document.querySelectorAll('[data-relation]').forEach(card => {
       const [, t, name] = MBTI_PROFILE_MASTER[type][card.dataset.relation].match(/^(\w{4})\s+([^。]+)。/), img = card.querySelector('img');
-      img.src = stand(img, t).src; card.href = '?type=' + t; card.dataset.to = t;
+      img.src = artOf(t).src; card.href = '?type=' + t; card.dataset.to = t;
       card.querySelector('[data-relation-type]').textContent = t; card.querySelector('[data-relation-name]').textContent = name;
     });
+    document.querySelectorAll('.mz-relation-art img, .lookup-modern-art img').forEach(even);
   }
   document.addEventListener('mbti:type', e => { press(e.detail.type); dress(e.detail.type); });
   function openFile(type) {

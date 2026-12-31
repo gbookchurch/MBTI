@@ -1264,7 +1264,7 @@ if('requestIdleCallback' in window){
   function activate(img){
     if(!isCharacterImage(img)) return;
     img.loading = 'eager';
-    img.decoding = 'async';
+    img.decoding = img.closest('.mz-relation-art,.lookup-modern-art') ? 'sync' : 'async';
     img.fetchPriority = 'auto';
     img.style.contentVisibility = 'visible';
   }

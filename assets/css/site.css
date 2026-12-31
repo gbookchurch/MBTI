@@ -111,8 +111,8 @@ h1 span{white-space:nowrap}
 .profile-dossier-character{font-size:clamp(40px,5vw,64px);line-height:1.2;margin:0 0 16px}
 .profile-dossier-intro{font-size:18px}
 .profile-dossier-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.profile-dossier-tags span{padding:4px 16px;border-radius:99px;background:var(--sage);color:var(--ink);font-size:15px;font-weight:500;line-height:24px}
-.profile-dossier-tags span:nth-child(2){background:var(--gold)}
+.profile-dossier-tags span{padding:4px 16px;border-radius:99px;background:var(--sage);color:#fff;font-size:15px;font-weight:700;line-height:24px}
+.profile-dossier-tags span:nth-child(2){background:var(--gold);color:var(--ink)}
 .profile-dossier-tags span:nth-child(3){background:var(--coral)}
 .profile-survey-position{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
 .profile-survey-position-head{font-size:14px;color:var(--soft);margin-bottom:12px}
@@ -154,17 +154,19 @@ h1 span{white-space:nowrap}
 .mz-temper-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 64px;margin-top:16px}
 .profile-meter div{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums;margin-bottom:4px}
 .profile-meter b{font-size:18px}
-.profile-meter i{display:block;height:8px;background:#dedbd4;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),#0000 0 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),#0000 0 10%)}
-.profile-meter em{clip-path:inset(0 2px 0 0);display:block;height:100%;background:var(--orange)}
+.profile-meter i{display:block;height:8px;background:#e6e3dc;-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),#0000 0 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 3px),#0000 0 10%)}
+.profile-meter em{clip-path:inset(0 2px 0 0);display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--orange) 55%,var(--gold))}
 .profile-meter-note{margin-top:16px;font-size:14px;color:var(--soft)}
 
 /* 你跟誰合得來：兩張可以點的人物卡 */
 .mz-relations{margin-top:64px}
 .mz-relation-row{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;margin-top:24px}
-.mz-relation{--h:136px;--tone:var(--green);display:grid;grid-template:auto auto 1fr/112px minmax(0,1fr);column-gap:20px;text-decoration:none}
+.mz-relation{--tone:var(--green);display:grid;grid-template:auto auto 1fr/112px minmax(0,1fr);column-gap:20px;text-decoration:none}
 .mz-relation.is-rival{--tone:var(--clay)}
-.mz-relation-art{grid-row:1/4;display:flex;align-items:flex-start;justify-content:center}
-.mz-relation-art img{flex:none;height:calc(var(--h)*var(--k,1));width:auto;max-width:none;translate:var(--x) 0;transition:transform .18s ease-out}
+.mz-relation-art{grid-row:1/4}
+/* 四張圖共用一個框，--iw、--il、--it 由 museum.js 依人物實際範圍算出 */
+:is(.mz-relation-art,.lookup-modern-art){--u:112px;position:relative;width:var(--u);height:calc(var(--u)*1.14)}
+:is(.mz-relation-art,.lookup-modern-art) img{position:absolute;width:calc(var(--u)*var(--iw,1));height:auto;max-width:none;left:calc(var(--u)*var(--il,0));top:calc(var(--u)*var(--it,0));transition:transform .18s ease-out}
 .mz-relation:hover img{transform:translateY(-4px)}
 .mz-relation-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
 .mz-relation-head em{flex:0 0 100%;color:var(--tone);font-size:14px;font-weight:700}
@@ -177,7 +179,7 @@ h1 span{white-space:nowrap}
 .profile-modern-heading p{font-size:14px;color:var(--soft)}
 .lookup-modern-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;margin-top:24px}
 .lookup-modern-person{display:grid;grid-template-columns:112px 1fr;gap:20px;align-items:start}
-.lookup-modern-art img{width:112px;height:112px;object-fit:contain;clip-path:inset(2%)}
+.lookup-modern-art img{clip-path:inset(2%)}
 .lookup-modern-copy strong{display:block;font-size:18px;line-height:1.5}
 .lookup-modern-copy span{font-size:14px;color:var(--soft)}
 .profile-passport-panel{margin-top:64px;padding:32px;background:var(--deep) linear-gradient(100deg,#24483a,#3a6652);color:var(--light);border-radius:var(--r);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:center}
@@ -411,7 +413,7 @@ h1 span{white-space:nowrap}
 .mz-scene{grid-template-columns:minmax(0,1fr) 240px}.mz-scene-copy{padding:36px 32px}.mz-scene p{font-size:24px}.mz-scene-art{--h:240px}
 .mz-traits,.mz-relation-row,.lookup-modern-grid{column-gap:32px}
 .mz-temper-row{column-gap:32px}
-.mz-relation{--h:104px;grid-template-columns:80px minmax(0,1fr);column-gap:16px}.lookup-modern-person{grid-template-columns:80px 1fr;gap:16px}.lookup-modern-art img{width:80px;height:80px}
+.mz-relation{grid-template-columns:80px minmax(0,1fr);column-gap:16px}.lookup-modern-person{grid-template-columns:80px 1fr;gap:16px}:is(.mz-relation-art,.lookup-modern-art){--u:80px}
 .enfj-left{grid-template-columns:1fr}
 }
 @media(max-width:640px){
@@ -443,7 +445,7 @@ h1{font-size:clamp(40px,12.6vw,56px)}
 .mz-relation-row{grid-template-columns:1fr;gap:32px;margin-top:20px}
 .lookup-modern-grid,.mz-dims,.mz-pair{grid-template-columns:1fr;gap:40px}.lookup-modern-grid{gap:32px;margin-top:20px}
 .profile-modern-section,.profile-passport-panel{margin-top:48px}
-.lookup-modern-person{grid-template-columns:80px 1fr;gap:16px}.lookup-modern-art img{width:80px;height:80px}
+.lookup-modern-person{grid-template-columns:80px 1fr;gap:16px}:is(.mz-relation-art,.lookup-modern-art){--u:80px}
 .profile-passport-panel{padding:24px 20px}
 .profile-passport-actions .mz-btn{flex:1 1 auto}
 .mz-top{margin-top:24px}
