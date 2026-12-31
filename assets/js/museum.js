@@ -17,47 +17,40 @@
     });
   });
 
-  // 人物檔案：首頁人物與檔案裡的選單是同一個選擇
-  const room = $('mbti-lookup'), pick = $('mz-type'), casts = [...document.querySelectorAll('[data-cast-type]')];
-  const nameOf = t => mbtiData[t]?.lay?.character;
-  const sync = type => {
-    room.dataset.type = type; pick.value = type;
-    casts.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.castType === type)));
-    const btn = toggleOf('mbti-lookup'); btn.dataset.closedLabel = `打開 ${type} 的檔案`;
-    if (room.classList.contains('is-collapsed')) btn.textContent = btn.dataset.closedLabel;
-  };
-  const reveal = () => { if (room.classList.contains('is-collapsed')) { room.classList.remove('is-collapsed'); const b = toggleOf('mbti-lookup'); b.setAttribute('aria-expanded', 'true'); b.textContent = '收起檔案'; } };
-  document.addEventListener('mbti:type', e => sync(e.detail.type));
-  function showType(type, from) {
-    renderMbtiResult(type); reveal();
-    setTimeout(() => {
-      if (from === pick) return;
-      go($('mbti-lookup-result'));
-      const name = document.querySelector('.profile-dossier-character'); name.tabIndex = -1; name.focus({ preventScroll: true });
-    }, 60);
+  // 人物檔案：點了首頁人物才展開，再點別人就直接換內容
+  const file = $('mbti-lookup'), cast = $('characters'), casts = [...document.querySelectorAll('[data-cast-type]')];
+  const has = t => casts.some(b => b.dataset.castType === t);
+  const press = type => casts.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.castType === type)));
+  document.addEventListener('mbti:type', e => press(e.detail.type));
+  function openFile(type) {
+    renderMbtiResult(type); file.hidden = false;
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    requestAnimationFrame(() => { go(file); $('profile-name').focus({ preventScroll: true }); });
   }
-  casts.forEach(b => b.addEventListener('click', () => showType(b.dataset.castType)));
-  pick.addEventListener('change', () => { if (pick.value) showType(pick.value, pick); else pick.value = room.dataset.type || ''; });
-  $('profile-see-others').addEventListener('click', () => {
-    go($('top')); document.querySelector('.mz-cast-one[aria-pressed=true]')?.focus({ preventScroll: true });
-  });
+  function closeFile() {
+    const one = document.querySelector('.mz-cast-one[aria-pressed=true]') || casts[0], url = new URL(location.href);
+    file.hidden = true; press(''); document.title = '教會 MBTI 圖鑑｜超過 3 萬位基督徒最像哪位聖經人物？';
+    $('mbti-result-announcer').textContent = '檔案已經關閉。';
+    ['type', 'song', 'pastor'].forEach(n => url.searchParams.delete(n)); url.hash = '';
+    history.replaceState(null, '', url.pathname + url.search);
+    one.scrollIntoView({ block: 'center', behavior: 'auto' }); one.focus({ preventScroll: true });
+  }
+  casts.forEach(b => b.addEventListener('click', () => openFile(b.dataset.castType)));
+  document.querySelectorAll('[data-close-file]').forEach(b => b.addEventListener('click', closeFile));
+  file.addEventListener('keydown', e => { if (e.key === 'Escape') closeFile(); });
+  $('profile-see-others').addEventListener('click', () => { go(cast); document.querySelector('.mz-cast-one[aria-pressed=true]')?.focus({ preventScroll: true }); });
 
-  // 分享連結帶了 type：檔案先打開。沒有錨點時停在首頁，並說清楚這個連結帶來了誰。
-  const type = (new URLSearchParams(location.search).get('type') || '').trim().toUpperCase(), box = $('mz-greet');
-  if (nameOf(type)) {
-    sync(type); reveal();
-    if (!location.hash) {
-      const p = document.createElement('p'), b = document.createElement('button');
-      p.textContent = '這個連結帶你來看'; b.type = 'button'; b.className = 'mz-btn'; b.textContent = `${type} ${nameOf(type)}的檔案`;
-      b.addEventListener('click', () => showType(type)); box.append(p, b); box.hidden = false;
-    }
-  }
+  // 分享連結：有 type 就打開那個人的檔案並停在那裡；沒有 type 的檔案連結停在人物選擇區
+  const type = (new URLSearchParams(location.search).get('type') || '').trim().toUpperCase();
+  const fileHash = () => /^#(mbti-profile|mbti-lookup)$/.test(location.hash);
+  const other = location.hash && !fileHash() && (/^#(core-findings|ranking|faith-stats|enfj-case|final|final-cta|lay-ranking|pastor-ranking)$/.test(location.hash) || $(location.hash.slice(1)));
+  if (has(type)) { press(type); file.hidden = false; }
+  const land = () => (file.hidden ? cast : file).scrollIntoView({ block: 'start' });
+  if (fileHash() || (has(type) && !other)) { setTimeout(land, 60); addEventListener('load', () => setTimeout(land, 60), { once: true }); }
+  addEventListener('hashchange', () => { if (fileHash()) land(); });
 
   // 舊的分榜連結現在都在同一張排行榜裡
   if (/^#(lay|pastor)-ranking$/.test(location.hash)) { openRoom('ranking-compare'); setTimeout(() => $('ranking-compare').scrollIntoView({ block: 'start' }), 400); }
-  // 頁尾的資料說明連結：直接展開說明
-  document.querySelector('a[href="#method-strip"]').addEventListener('click', () => { if ($('method-panel').hidden) $('method-toggle').click(); });
-
   // 章節導覽
   const links = [...document.querySelectorAll('.mz-nav a')], rooms = links.map(a => $(a.hash.slice(1)));
   let now = -2, tick = false;

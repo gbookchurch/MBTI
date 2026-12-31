@@ -778,16 +778,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
                 document.getElementById('discovery-section')?.scrollIntoView({behavior:prefersReducedMotion.matches?'auto':'smooth',block:'start'});
             });
         }
-        function initMethodPanel() {
-            const button=document.getElementById('method-toggle');
-            const panel=document.getElementById('method-panel');
-            if (!button || !panel) return;
-            button.addEventListener('click',() => {
-                const open=button.getAttribute('aria-expanded')==='true';
-                button.setAttribute('aria-expanded',String(!open));
-                panel.hidden=open;
-            });
-        }
         function initLayListToggle() {
             const button=document.getElementById('lay-list-toggle');
             const shell=document.getElementById('lay-extra-shell');
@@ -897,7 +887,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
         decorateMysteryCharacter();
         initInteractiveRankCards();
         initHero();
-        initMethodPanel();
         initLayListToggle();
         initPastorListToggle();
         const dimensions=renderDimensions();
@@ -969,7 +958,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
   const chapters=[
     {slug:'overview', target:'top', title:'教會 MBTI 圖鑑', share:false},
     {slug:'core-findings', target:'discovery-section', title:'核心發現'},
-    {slug:'mbti-profile', target:'mbti-lookup', title:'關於我的小檔案'},
+    {slug:'mbti-profile', target:'mbti-lookup', title:'人物檔案', share:false},
     {slug:'ranking', target:'ranking-compare', title:'16 型排行榜'},
     {slug:'lay-ranking', target:'lay-ranking', title:'平信徒 16 型全排行', share:false},
     {slug:'pastor-ranking', target:'pastor-ranking', title:'牧者 16 型全排行', share:false},
@@ -985,7 +974,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
   };
   function buildUrl(slug){
     const url=new URL(window.location.href);
-    url.searchParams.delete('song'); url.searchParams.delete('pastor');
+    ['type','song','pastor'].forEach(name=>url.searchParams.delete(name));
     url.hash=slug;
     return url.toString();
   }
@@ -1148,10 +1137,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
 /* v257-interactive-drawer-script */
 (function(){
   const configs={
-    'mbti-lookup':{
-      open:'收起檔案',
-      closed:'展開'
-    },
     'ranking-compare':{
       open:'收起排行榜',
       closed:'展開'
@@ -1165,8 +1150,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     const section=document.getElementById(id);
     const button=document.querySelector(`[data-drawer-toggle="${id}"]`);
     if(!section || !button) return;
-    // 還沒選人格時沒有檔案可以打開，停在選單就好。
-    if(open && id==='mbti-lookup' && !document.getElementById('mbti-lookup-result')?.dataset.currentType) return;
     section.classList.toggle('is-collapsed',!open);
     button.setAttribute('aria-expanded',open?'true':'false');
     const cfg=configs[id];
@@ -1188,9 +1171,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
   });
   function openFromHash(){
     const hash=location.hash.replace('#','');
-    if(hash==='mbti-profile' || hash==='mbti-lookup'){
-      setDrawer('mbti-lookup',true);
-    }
     if(hash==='ranking' || hash==='ranking-compare' || hash==='lay-ranking' || hash==='pastor-ranking'){
       setDrawer('ranking-compare',true);
     }
@@ -1204,7 +1184,6 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     const a=e.target.closest('a[href^="#"]');
     if(!a) return;
     const hash=(a.getAttribute('href')||'').replace('#','');
-    if(hash==='mbti-profile' || hash==='mbti-lookup') setDrawer('mbti-lookup',true);
     if(hash==='ranking' || hash==='ranking-compare' || hash==='lay-ranking' || hash==='pastor-ranking') setDrawer('ranking-compare',true);
     if(hash==='faith-stats' || hash==='question-stats-section') setDrawer('question-stats-section',true);
   },true);

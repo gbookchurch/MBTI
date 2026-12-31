@@ -395,6 +395,7 @@
     const isLay = mode === 'lay';
     const isPastor = mode === 'pastor';
     section.classList.toggle('question-game-mode', isGame);
+    section.dataset.mode = mode;
     [[gameBtn,isGame],[layBtn,isLay],[pastorBtn,isPastor]].forEach(([btn,active]) => {
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', String(active));
