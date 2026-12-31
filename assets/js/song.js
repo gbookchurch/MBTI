@@ -161,55 +161,10 @@
     }
   }
   function shareUrl(type=currentType) { return `${SITE_URL}?song=${encodeURIComponent(type)}#song-dedication-section`; }
-  async function loadImage(src) {
-    return await new Promise((resolve,reject) => { const im = new Image(); im.onload=()=>resolve(im); im.onerror=reject; im.src=src; });
-  }
-  function wrapText(ctx,text,maxWidth) {
-    const chars=[...text]; const lines=[]; let line='';
-    for(const ch of chars) { const test=line+ch; if(ctx.measureText(test).width>maxWidth && line){lines.push(line);line=ch;}else line=test; }
-    if(line) lines.push(line); return lines;
-  }
   async function makeShareImage(type=currentType) {
     const d=SONG_DATA[type];
-    const p=SONG_PALETTE[type] || SONG_PALETTE.ISFP;
-    const canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=1350; const ctx=canvas.getContext('2d');
-    const W=canvas.width,H=canvas.height;
-    const bg=ctx.createLinearGradient(0,0,W,H); bg.addColorStop(0,p.a); bg.addColorStop(.58,p.b); bg.addColorStop(1,'#2A211E'); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-    ctx.globalAlpha=.13; ctx.fillStyle='#FFF'; ctx.beginPath(); ctx.arc(130,240,250,0,Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(980,1120,330,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
-    // 唱片視覺
-    ctx.save(); ctx.translate(776,246);
-    ctx.fillStyle='rgba(24,19,18,.74)'; ctx.beginPath(); ctx.arc(0,0,104,0,Math.PI*2); ctx.fill();
-    for(let r=26;r<96;r+=12){ctx.strokeStyle='rgba(255,255,255,.11)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();}
-    ctx.fillStyle='#F8F0E8';ctx.beginPath();ctx.arc(0,0,31,0,Math.PI*2);ctx.fill();ctx.fillStyle=p.a;ctx.beginPath();ctx.arc(0,0,8,0,Math.PI*2);ctx.fill();
-    ctx.restore();
-    ctx.fillStyle='rgba(255,255,255,.86)'; ctx.font='700 27px sans-serif'; ctx.fillText('為聖經人物點一首歌',58,66);
-    ctx.textAlign='right';ctx.fillStyle='#FFF';ctx.font='900 27px sans-serif';ctx.fillText('教會小本本',1022,66);ctx.textAlign='left';
-    ctx.fillStyle='#FFF';ctx.globalAlpha=.96;ctx.font='900 112px sans-serif';ctx.fillText(type,58,196);ctx.globalAlpha=1;
-    ctx.fillStyle='rgba(255,255,255,.92)';ctx.font='900 60px sans-serif';ctx.fillText(d.character,62,266);
-    const art=artFor(d);
-    if(art){
-      try{
-        const im=await loadImage(art); const maxW=430,maxH=610,r=Math.min(maxW/im.width,maxH/im.height); const w=im.width*r,h=im.height*r;
-        ctx.shadowColor='rgba(34,24,20,.25)';ctx.shadowBlur=28;ctx.shadowOffsetY=16;ctx.drawImage(im,48,318+(610-h),w,h);ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-      }catch(e){}
-    }
-    // 右側專輯資訊卡
-    ctx.fillStyle='rgba(255,252,247,.95)';roundRect(ctx,470,520,552,536,34);ctx.fill();
-    ctx.fillStyle=p.a;ctx.font='900 22px sans-serif';ctx.fillText('NOW PLAYING',516,578);
-    ctx.fillStyle='#221F1D';ctx.font='900 52px sans-serif';let y=650;
-    for(const line of wrapText(ctx,d.song,450).slice(0,3)){ctx.fillText(line,516,y);y+=60;}
-    ctx.fillStyle='#625A54';ctx.font='700 29px sans-serif';for(const line of wrapText(ctx,d.artist,450).slice(0,2)){ctx.fillText(line,516,y+8);y+=40;}
-    ctx.fillStyle=p.a;ctx.fillRect(516,y+38,72,6);
-    ctx.fillStyle='#312C29';ctx.font='800 31px sans-serif';let ty=y+108;
-    for(const line of wrapText(ctx,d.tagline,450).slice(0,5)){ctx.fillText(line,516,ty);ty+=45;}
-    // 底部資訊列
-    ctx.fillStyle='rgba(255,255,255,.14)';roundRect(ctx,58,1120,964,150,24);ctx.fill();
-    ctx.fillStyle='#FFF';ctx.font='900 30px sans-serif';ctx.fillText('16 種人格，16 個聖經人物，16 首歌',90,1174);
-    ctx.fillStyle='rgba(255,255,255,.82)';ctx.font='600 23px sans-serif';ctx.fillText('gbookchurch.github.io/MBTI/',90,1220);
-    ctx.textAlign='right';ctx.fillStyle='rgba(255,255,255,.88)';ctx.font='800 22px sans-serif';ctx.fillText(`${d.artist}〈${d.song}〉`,990,1220);ctx.textAlign='left';
-    return await new Promise(resolve=>canvas.toBlob(resolve,'image/png',.95));
+    return window.MZ_SHARE.song(type,d,artFor(d));
   }
-  function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
   function closeSongBrowser(){
     if (!picker || !browseToggle) return;
     picker.hidden = true;
@@ -249,13 +204,18 @@ ${url}`,files:[file]}); els.status.textContent='分享選單已開啟。'; retur
     }
   });
   // 從「關於我的小檔案」選擇 MBTI 時，同步人格點歌，不強制跳頁。
-  document.querySelectorAll('.mbti-option[data-type]').forEach(btn=>btn.addEventListener('click',()=>{ const t=btn.dataset.type; if(SONG_DATA[t]) setSong(t,{keepDetails:true}); }));
+  document.addEventListener('mbti:type',e=>{ const t=e.detail.type; if(SONG_DATA[t]) setSong(t,{keepDetails:true}); });
   renderPicker();
+  window.MBTI_SONGS=SONG_DATA;
   let initial='ESFJ';
   let hasSongParam=false;
   try{
     const q=new URL(location.href).searchParams.get('song');
-    if(q && SONG_DATA[q.toUpperCase()]){ initial=q.toUpperCase(); hasSongParam=true; }
+    const t=new URL(location.href).searchParams.get('type');
+    // 順序：剛剛選的人格 > 網址的 song > 網址的 type > 預設
+    if(t && SONG_DATA[t.toUpperCase()]) initial=t.toUpperCase();
+    if(q && SONG_DATA[q.toUpperCase()]){ initial=q.toUpperCase(); hasSongParam=location.hash==='#song-dedication-section'||location.hash==='#song'; }
+    if(window.__mbtiPicked) initial=window.__mbtiPicked;
   }catch(e){}
   setSong(initial);
   if(hasSongParam) requestAnimationFrame(()=>document.getElementById('song-dedication-section')?.scrollIntoView({block:'start'}));

@@ -4,6 +4,8 @@
         window.history.scrollRestoration = 'manual';
     }
     const forceHomeTop = () => {
+        // 分享連結帶有章節錨點時，交給章節定位處理，不拉回頁首。
+        if (window.location.hash) return;
         window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
         document.documentElement.scrollTop = 0;
         if (document.body) document.body.scrollTop = 0;
@@ -21,13 +23,7 @@ const MBTI_TYPES = [
         ];
         const MBTI_PROFILE_MASTER = {"ESTP":{"character":"彼得","title":"企業家","tags":"果斷、實際、愛冒險","book":"馬可福音","faith":6,"eq":6,"lonely":4,"strengths":"精力旺盛，想到就做；很會抓機會；有魅力；緊急時反應快。","weaknesses":"容易衝動、沒耐心；理論聽不太下去；有時太衝會出錯。","friend":"ENFJ 亞伯拉罕。亞伯拉罕型細心又可靠，你在外面衝的時候，知道有人會幫你顧後面。","rival":"INFJ 但以理。你相信眼見為憑，但以理型會一直想話裡有沒有別的意思，兩個人看同一件事，很容易得出不同結論。","intro":"彼得原本是漁夫，個性很衝，常常先做再想。他認出耶穌是基督，也曾經拔刀砍掉大祭司僕人的耳朵。"},"ISTP":{"character":"參孫","title":"鑑賞家","tags":"實用、冷靜、臨危不亂","book":"箴言","faith":6,"eq":5,"lonely":7,"strengths":"實際、點子多；臨時狀況也能處理；越亂越冷靜。","weaknesses":"有時會衝動；不喜歡被綁住，也不愛長遠規劃；可能沒注意到別人的情緒。","friend":"ESTJ 摩西。你們都是做事的人。摩西型會先把計畫排好，現場出狀況就換你上。","rival":"ENFJ 亞伯拉罕。你喜歡自己專心做事，亞伯拉罕型希望多聊聊、多靠近。他可能覺得被冷落，你則覺得有點吵。","intro":"參孫是士師，神給他很驚人的力氣。他做事很直接，遇到獅子就徒手打，遇到非利士人也是自己衝上去。"},"INTJ":{"character":"保羅","title":"建築師","tags":"策略規劃、遠見、獨立","book":"羅馬書","faith":8,"eq":6,"lonely":7,"strengths":"看得遠、邏輯清楚；意志堅定，很會規劃；能把複雜的信仰觀念講得有條理。","weaknesses":"有時固執、沒耐心；不太會處理別人的情緒；標準高，容易批評。","friend":"ENFP 巴拿巴。巴拿巴型的熱情會讓你多笑一點，也願意聽你講那些很遠的計畫；他天馬行空的點子，剛好需要你幫忙排出步驟。","rival":"ESFP 撒馬利亞婦人。你在想五年後，撒馬利亞婦人型在想今天晚上吃什麼。你可能覺得對方不切實際，對方會覺得你太嚴肅。","intro":"保羅原本是逼迫基督徒的法利賽人，後來整個人生大轉彎，成為初代教會最重要的宣教士之一。他寫了很多書信，也很有計畫地走了好幾趟宣教旅程。"},"ISFP":{"character":"大衛","title":"探險家","tags":"溫和、隨和、藝術感","book":"詩篇","faith":7,"eq":7,"lonely":6,"strengths":"溫和、有藝術感；很清楚自己在乎什麼；懂得享受當下；很有同情心。","weaknesses":"很怕衝突；情緒起伏比較大；不太擅長規劃長遠的事。","friend":"ENFJ 亞伯拉罕。亞伯拉罕型會欣賞你的作品，也會一直鼓勵你拿出來給更多人看。","rival":"ENTJ 底波拉。你跟著感覺走，底波拉型跟著目標走。光是決定一件事的速度，就可能讓你們吵起來。","intro":"大衛當王之前放過羊、彈琴，也寫詩。他的詩篇什麼都寫，高興的、懷疑的、痛苦的都有。"},"ESFP":{"character":"撒馬利亞婦人","title":"表演者","tags":"熱情、外向、樂於助人","book":"腓立比書","faith":6,"eq":7,"lonely":3,"strengths":"熱情；喜歡跟人相處，出手大方；很會享受生活；很容易把大家聚在一起。","weaknesses":"不太喜歡一個人；有時只顧好玩，沒想到後果；太抽象的東西會聽不下去。","friend":"ISTJ 尼希米。尼希米型會幫你記得時間和該做的事，你會讓他記得下班後還有生活。","rival":"INTJ 保羅。你想好好過今天，保羅型一直在想以後，有時候真的很難聊到一起。","intro":"她在井邊遇見耶穌，兩個人直接就聊了起來。後來她跑回城裡，把這件事告訴大家。"},"ENFP":{"character":"巴拿巴","title":"競選者","tags":"樂觀、鼓舞人心、充滿創意","book":"使徒行傳","faith":7,"eq":8,"lonely":4,"strengths":"熱情，很會帶動別人；很會鼓勵人；點子多；喜歡嘗試新的可能。","weaknesses":"容易分心；不喜歡處理細節和行政；想法變得快，有時做不到最後。","friend":"INTJ 保羅。保羅型想得深又可靠，會幫你把天馬行空的想法變成真的能做的計畫。","rival":"ISTJ 尼希米。你喜歡隨興，尼希米型喜歡照規矩。他可能覺得你不可靠，你可能覺得快被悶死了。","intro":"他的名字意思是「勸慰子」。大家還在怕保羅的時候，他先接納了保羅；馬可中途離開過，他也願意再給一次機會。"},"ISTJ":{"character":"尼希米","title":"物流師","tags":"忠誠、重視細節、實事求是","book":"尼希米記","faith":8,"eq":6,"lonely":6,"strengths":"負責、注重細節；做事有條理；誠實可靠；尊重傳統和規則。","weaknesses":"有時固執；不太靈活；不喜歡改變；可能沒注意到別人的感受。","friend":"ESFP 撒馬利亞婦人。你的生活很規律，撒馬利亞婦人型會幫你加一點樂趣；而你說到做到，也讓對方很安心。","rival":"ENFP 巴拿巴。你習慣按部就班，巴拿巴型的口頭禪是「先做做看再說！」光是排行程就可能排不攏。","intro":"尼希米是波斯王的酒政，聽說耶路撒冷的城牆倒了，就回去重建。他規劃、分工、盯進度，有人反對也照樣把它蓋完。"},"INTP":{"character":"多馬","title":"邏輯學家","tags":"分析、好奇、理性","book":"傳道書","faith":7,"eq":5,"lonely":8,"strengths":"好奇、客觀；喜歡追根究柢；思想開放；不盲從。","weaknesses":"想太多，有時會一直懷疑下去；需要憑信心行動時會猶豫。","friend":"ENTJ 底波拉。你負責把事情想透，底波拉型負責把它做出來。","rival":"ESFJ 馬大。你可以整個下午想一個抽象的問題，馬大型會希望你先出來跟大家吃飯。","intro":"很多人叫他「懷疑的多馬」。其他門徒說耶穌復活了，他說要親眼看見、親手摸到才肯相信。"},"INFJ":{"character":"但以理","title":"提倡者","tags":"洞察、理想、同理心","book":"但以理書","faith":9,"eq":8,"lonely":7,"strengths":"有理想、有原則；很會看人；關心別人；有使命感。","weaknesses":"現實跟理想差太多時會很失望；被批評會難過很久；容易把別人的重擔也背在身上。","friend":"ENTP 雅各。雅各型反應快、想法多，很願意聽你說那些比較深的東西；你也可以幫他想清楚，那麼多點子到底要往哪裡去。","rival":"ESTP 彼得。你在想以後和意義，彼得型在想現在和眼前。光是「什麼比較重要」就可能談不攏。","intro":"但以理被擄到巴比倫，在外國宮廷工作，信仰上的事卻一直沒有讓步。他會解夢，也很掛念自己的同胞。"},"ENFJ":{"character":"亞伯拉罕","title":"主人公","tags":"有感染力、善於啟發他人","book":"希伯來書","faith":8,"eq":9,"lonely":5,"strengths":"有魅力，很會號召人；很會溝通；關心人也會鼓勵人；到哪裡都能把大家聚起來。","weaknesses":"有時太理想化；為了和氣常犧牲自己的需要；可能管太多。","friend":"INFP 約翰。你會被約翰型的真誠吸引，也很會鼓勵他；在他面前，你可以不用一直當照顧大家的人。","rival":"ISTP 參孫。你想跟大家多親近，參孫型喜歡自己來。你會覺得受挫，他會覺得被打擾。","intro":"亞伯拉罕被稱為「信心之父」。神叫他離開家鄉，他就帶著一家人出發，當時還不知道要去哪裡。他也很好客，會跑出帳棚迎接客人。"},"ENTJ":{"character":"底波拉","title":"指揮官","tags":"領導、果斷、組織力","book":"士師記","faith":7,"eq":6,"lonely":6,"strengths":"果斷，很有領導力；看得遠，也很會組織；有自信帶著大家往目標走。","weaknesses":"可能太強勢；沒耐心；太在意效率和結果，有時忽略別人的感受。","friend":"INTP 多馬。多馬型會幫你把事情想深一點，你會幫他把想法做出來，兩個人聊正事特別過癮。","rival":"ISFP 大衛。你講求效率和目標，可能不小心踩到大衛型在意的事；他的隨興也會讓你很焦慮。","intro":"底波拉是舊約裡的女士師，也是先知。以色列人受欺壓時，她召來巴拉，跟他一起上戰場，後來打了勝仗。"},"INFP":{"character":"約翰","title":"調停者","tags":"感性、忠於自我、理想主義","book":"約翰福音","faith":9,"eq":8,"lonely":8,"strengths":"很有同理心；忠於自己的價值觀；想像力豐富；希望跟人有深一點的關係。","weaknesses":"非常理想化；遇到衝突可能會躲；容易陷在自己的情緒裡。","friend":"ENFJ 亞伯拉罕。亞伯拉罕型熱情又關心人，會一直給你肯定，陪你把心裡想的事一步步做出來。","rival":"ESTJ 摩西。你在意自己相信的事，摩西型在意規則和效率，談到「應該怎麼做」很容易卡住。","intro":"約翰被稱為「耶穌所愛的那門徒」。他的福音書和書信裡一直講到愛、光和生命，也花很多篇幅寫人跟神的關係。"},"ESFJ":{"character":"馬大","title":"執政官","tags":"關懷、善於協調、樂於服務","book":"路加福音","faith":7,"eq":8,"lonely":4,"strengths":"熱情好客、有責任心；樂於助人；在意大家處得好不好；很會處理實際的事。","weaknesses":"很在意別人怎麼看，容易焦慮；常忘記自己也有需要；有時太顧慮傳統和規矩。","friend":"INTP 多馬。這是很經典的互補組合。你會拉多馬型出門認識人，他會幫你冷靜分析事情。","rival":"ISTP 參孫。你很想幫忙，參孫型比較想自己來。你的關心他可能覺得是管太多，他的冷靜你可能覺得是冷淡。","intro":"耶穌到家裡作客時，馬大忙進忙出，想把最好的拿出來招待。她很在意客人有沒有被照顧到。"},"ENTP":{"character":"雅各","title":"辯論家","tags":"創新、辯論、挑戰傳統","book":"創世記","faith":6,"eq":7,"lonely":5,"strengths":"聰明、反應快；很會發現問題和新的可能；敢挑戰權威和傳統。","weaknesses":"有時只是為了辯而辯；不喜歡照規則走；可能讓人覺得不太可靠。","friend":"INFJ 但以理。但以理型很有想法，也很堅定，你點子滿天飛的時候，他會陪你想清楚；你則能讓他放鬆一點，換個角度看事情。","rival":"ISFJ 路得。你什麼都想質疑，路得型希望大家安安穩穩。你覺得只是聊聊，他可能已經很有壓力了。","intro":"雅各用計拿到長子的名分和祝福，後來跟神摔跤，得到「以色列」這個新名字。他一輩子都在想辦法，也一直不太滿足現況。"},"ISFJ":{"character":"路得","title":"守衛者","tags":"溫柔、樂於助人、持守本分","book":"路得記","faith":9,"eq":8,"lonely":5,"strengths":"忠誠可靠、有愛心；願意付出，注意細節；很有責任感，會保護自己愛的人。","weaknesses":"不喜歡改變；太客氣，會壓著自己的需要；遇到衝突習慣退讓。","friend":"ESTP 彼得。彼得型會帶你去玩一些平常不會做的事，你則讓他累了有地方可以休息。","rival":"ENTP 雅各。雅各型什麼都想質疑、什麼都要辯一下，對喜歡安穩的你來說會很有壓力。","intro":"丈夫過世後，路得沒有回娘家，選擇跟著婆婆拿俄米到伯利恆生活。她每天去田裡撿麥穗，照顧婆婆，後來嫁給波阿斯。"},"ESTJ":{"character":"摩西","title":"總經理","tags":"務實、領導能力、組織力強","book":"出埃及記","faith":7,"eq":6,"lonely":5,"strengths":"很會組織；決策快；重視秩序和規則；責任感很強。","weaknesses":"壓力大時容易發脾氣；有時固執、沒彈性；習慣照自己的方法做。","friend":"ISFP 大衛。大衛型會讓你想起生活裡還有音樂和情緒，你則能幫他把創作需要的資源和時間排好。","rival":"INFP 約翰。你重視規則和大家的共識，約翰型重視自己相信的事，幾乎什麼事都可能有不同意見。","intro":"神揀選摩西帶以色列人出埃及。他頒布律法、安排管理的人，百姓吵架、沒水喝、沒東西吃，也都來找他。"}};
         const PROFILE_SITE_URL = 'https://gbookchurch.github.io/MBTI/';
-        const PROFILE_PALETTE = {
-            SJ: {accent:'#6F877B', deep:'#455D51', soft:'#EDF2EE'},
-            NF: {accent:'#B28A3F', deep:'#70592C', soft:'#F6EFD9'},
-            SP: {accent:'#B76745', deep:'#78412E', soft:'#F6E7DF'},
-            NT: {accent:'#304C40', deep:'#1F372E', soft:'#E7EEEA'}
-        };
-        const BASE_TITLE = '教會 MBTI 大調查 | 超過 3 萬位基督徒最像哪種人格？';
+        const BASE_TITLE = '教會 MBTI 圖鑑｜超過 3 萬位基督徒最像哪位聖經人物？';
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const MBTI_PROFILE_EXTRAS = {
             "ESTP": {
@@ -455,6 +451,8 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
         function getResultUrl(type) {
             const url = new URL(window.location.href);
             url.searchParams.set('type', type);
+            // 換了人格，網址裡原本的點歌也跟著換，重新整理才不會對不上。
+            if (url.searchParams.has('song')) url.searchParams.set('song', type);
             return url.toString();
         }
         function updateUrlType(type) {
@@ -691,315 +689,17 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
         function getProfileShareUrl(type) {
             return `${PROFILE_SITE_URL}?type=${encodeURIComponent(type)}#mbti-lookup`;
         }
-        function profileRoundRect(ctx, x, y, w, h, r) {
-            const rr = Math.min(r, w / 2, h / 2);
-            ctx.beginPath();
-            ctx.moveTo(x + rr, y);
-            ctx.arcTo(x + w, y, x + w, y + h, rr);
-            ctx.arcTo(x + w, y + h, x, y + h, rr);
-            ctx.arcTo(x, y + h, x, y, rr);
-            ctx.arcTo(x, y, x + w, y, rr);
-            ctx.closePath();
-        }
-        function profileWrapText(ctx, text, maxWidth) {
-            const lines = [];
-            let line = '';
-            [...String(text || '')].forEach(ch => {
-                const test = line + ch;
-                if (line && ctx.measureText(test).width > maxWidth) {
-                    lines.push(line);
-                    line = ch;
-                } else {
-                    line = test;
-                }
-            });
-            if (line) lines.push(line);
-            return lines;
-        }
-        function loadProfileImage(src) {
-            return new Promise((resolve, reject) => {
-                const img = new Image();
-                img.onload = () => resolve(img);
-                img.onerror = reject;
-                img.src = src;
-            });
-        }
-        function drawArcText(ctx, text, radius, centerAngle = -Math.PI / 2, extraSpacingPx = 4) {
-            const chars = String(text || '').split('');
-            if (!chars.length) return;
-            const widths = chars.map(char => Math.max(ctx.measureText(char).width, 1));
-            const totalArc = widths.reduce((sum, width) => sum + width, 0) + extraSpacingPx * Math.max(chars.length - 1, 0);
-            let angle = centerAngle + (totalArc / radius) / 2;
-            chars.forEach((char, index) => {
-                const charAngle = widths[index] / radius;
-                angle -= charAngle / 2;
-                ctx.save();
-                ctx.rotate(angle);
-                ctx.translate(0, -radius);
-                ctx.rotate(Math.PI / 2);
-                ctx.fillText(char, 0, 0);
-                ctx.restore();
-                angle -= charAngle / 2 + (index < chars.length - 1 ? extraSpacingPx / radius : 0);
-            });
-        }
-        function drawArcTextBottom(ctx, text, radius, centerAngle = Math.PI / 2, extraSpacingPx = 4) {
-            const chars = String(text || '').split('').reverse();
-            if (!chars.length) return;
-            const widths = chars.map(char => Math.max(ctx.measureText(char).width, 1));
-            const totalArc = widths.reduce((sum, width) => sum + width, 0) + extraSpacingPx * Math.max(chars.length - 1, 0);
-            let angle = centerAngle + (totalArc / radius) / 2;
-            chars.forEach((char, index) => {
-                const charAngle = widths[index] / radius;
-                angle -= charAngle / 2;
-                ctx.save();
-                ctx.rotate(angle);
-                ctx.translate(0, -radius);
-                ctx.rotate(-Math.PI / 2);
-                ctx.fillText(char, 0, 0);
-                ctx.restore();
-                angle -= charAngle / 2 + (index < chars.length - 1 ? extraSpacingPx / radius : 0);
-            });
-        }
-        function drawStampNick(ctx, radius, angle, length, lineWidth = 2) {
-            ctx.save();
-            ctx.rotate(angle);
-            ctx.translate(0, -radius);
-            ctx.strokeStyle = 'rgba(255,255,255,.42)';
-            ctx.lineWidth = lineWidth;
-            ctx.beginPath();
-            ctx.moveTo(-length / 2, 0);
-            ctx.lineTo(length / 2, 0);
-            ctx.stroke();
-            ctx.restore();
-        }
         const PROFILE_STAMP_META = {
-            SJ: { titleZh: '服事總務組', titleEn: 'SERVICE ADMIN' },
-            NF: { titleZh: '陪伴關懷組', titleEn: 'CARE MINISTRY' },
-            SP: { titleZh: '現場機動組', titleEn: 'RESPONSE CREW' },
-            NT: { titleZh: '事工策劃組', titleEn: 'MINISTRY DESK' }
+            SJ: { titleZh: '服事總務組' },
+            NF: { titleZh: '陪伴關懷組' },
+            SP: { titleZh: '現場機動組' },
+            NT: { titleZh: '事工策劃組' }
         };
         async function makeProfilePassportImage(type) {
             const profile = MBTI_PROFILE_MASTER[type];
             if (!profile) throw new Error('missing profile');
             const group = getTemperamentGroup(type);
-            const palette = PROFILE_PALETTE[group] || PROFILE_PALETTE.NT;
-            const canvas = document.createElement('canvas');
-            canvas.width = 1080;
-            canvas.height = 1920;
-            const ctx = canvas.getContext('2d');
-            const W = canvas.width, H = canvas.height;
-            // 紙張與護照內頁
-            ctx.fillStyle = '#D9D2C5';
-            ctx.fillRect(0, 0, W, H);
-            const paper = ctx.createLinearGradient(70, 70, 1010, 1850);
-            paper.addColorStop(0, '#F6F1E7');
-            paper.addColorStop(1, '#EAE2D4');
-            ctx.fillStyle = paper;
-            profileRoundRect(ctx, 52, 48, 976, 1824, 42);
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(66,57,49,.32)';
-            ctx.lineWidth = 3;
-            profileRoundRect(ctx, 77, 73, 926, 1774, 30);
-            ctx.stroke();
-            // 護照底紋
-            ctx.save();
-            ctx.globalAlpha = .08;
-            ctx.strokeStyle = palette.accent;
-            ctx.lineWidth = 2;
-            for (let y = 160; y < 1760; y += 74) {
-                ctx.beginPath();
-                for (let x = 100; x <= 980; x += 20) {
-                    const yy = y + Math.sin((x + y) / 58) * 12;
-                    if (x === 100) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
-                }
-                ctx.stroke();
-            }
-            ctx.restore();
-            // Header
-            ctx.fillStyle = '#2D2925';
-            ctx.font = '800 28px sans-serif';
-            ctx.fillText('教會小本本', 112, 132);
-            ctx.textAlign = 'right';
-            ctx.fillStyle = palette.deep;
-            ctx.font = '800 18px sans-serif';
-            ctx.fillText(`DOCUMENT TYPE｜文件類型  MBTI / ${type}`, 968, 132);
-            ctx.textAlign = 'left';
-            ctx.fillStyle = palette.deep;
-            ctx.font = '900 43px sans-serif';
-            ctx.fillText('BIBLE CHARACTER PASSPORT', 112, 205);
-            ctx.fillStyle = '#6B6258';
-            ctx.font = '700 24px sans-serif';
-            ctx.fillText('聖經人物人格護照', 114, 244);
-            ctx.fillStyle = palette.accent;
-            ctx.fillRect(112, 275, 856, 7);
-            // 左側人物照片區
-            ctx.fillStyle = '#EEE8DC';
-            profileRoundRect(ctx, 112, 330, 405, 670, 26);
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(64,58,52,.18)';
-            ctx.lineWidth = 2;
-            profileRoundRect(ctx, 112, 330, 405, 670, 26);
-            ctx.stroke();
-            const art = getCharacterArt(profile.character);
-            if (art) {
-                try {
-                    const im = await loadProfileImage(art);
-                    const maxW = 355, maxH = 585;
-                    const ratio = Math.min(maxW / im.width, maxH / im.height);
-                    const w = im.width * ratio, h = im.height * ratio;
-                    ctx.save();
-                    ctx.shadowColor = 'rgba(42,34,29,.18)';
-                    ctx.shadowBlur = 22;
-                    ctx.shadowOffsetY = 12;
-                    ctx.drawImage(im, 112 + (405 - w) / 2, 370 + (590 - h), w, h);
-                    ctx.restore();
-                } catch (e) {}
-            }
-            // 右側識別欄
-            ctx.fillStyle = palette.deep;
-            ctx.font = '900 88px sans-serif';
-            ctx.fillText(type, 566, 435);
-            ctx.fillStyle = '#2A2724';
-            ctx.font = '900 58px sans-serif';
-            ctx.fillText(profile.character, 566, 508);
-            ctx.fillStyle = '#786F66';
-            ctx.font = '750 19px sans-serif';
-            ctx.fillText('PERSONALITY｜人格稱號', 566, 574);
-            ctx.fillStyle = '#2D2925';
-            ctx.font = '800 31px sans-serif';
-            ctx.fillText(profile.title, 566, 616);
-            ctx.fillStyle = '#786F66';
-            ctx.font = '750 19px sans-serif';
-            ctx.fillText('KEYWORDS｜關鍵特質', 566, 685);
-            ctx.fillStyle = '#2D2925';
-            ctx.font = '700 27px sans-serif';
-            const tags = String(profile.tags || '').split('、');
-            tags.slice(0, 3).forEach((tag, i) => ctx.fillText(tag, 566, 728 + i * 48));
-            ctx.fillStyle = '#786F66';
-            ctx.font = '750 19px sans-serif';
-            ctx.fillText('BOOK｜推薦卷書', 566, 892);
-            ctx.fillStyle = palette.deep;
-            ctx.font = '850 31px sans-serif';
-            ctx.fillText(profile.book, 566, 936);
-            // Stamp｜簡化的仿真護照入境章＋教會職人章
-            const stampMeta = PROFILE_STAMP_META[group] || PROFILE_STAMP_META.NT;
-            ctx.save();
-            ctx.translate(872, 985);
-            ctx.scale(.90, .90);
-            ctx.rotate(-0.095);
-            ctx.globalAlpha = .82;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            // 外圈：保留輕微偏位與缺墨，模擬實體橡皮章
-            ctx.strokeStyle = palette.accent;
-            ctx.lineWidth = 6.5;
-            ctx.beginPath();
-            ctx.arc(0, 0, 113, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.save();
-            ctx.translate(1.7, -1.3);
-            ctx.globalAlpha = .25;
-            ctx.lineWidth = 2.1;
-            ctx.beginPath();
-            ctx.arc(0, 0, 108, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.restore();
-            // 內圈留出中央職人章空間
-            ctx.lineWidth = 1.8;
-            ctx.beginPath();
-            ctx.arc(0, 0, 88, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.fillStyle = palette.deep;
-            // 第一圈直接排文字：沿最外圈的內徑，不再留空白
-            ctx.font = '800 10.2px sans-serif';
-            drawArcText(ctx, 'BIBLE CHARACTER PASSPORT', 101, -Math.PI / 2, 4.8);
-            // 下半圈只留品牌與 MBTI 型別，簡化入境章資訊，並旋轉 180 度呈現
-            ctx.font = '800 9.4px sans-serif';
-            drawArcTextBottom(ctx, `教會小本本 · ${type}`, 101, Math.PI / 2, 4.0);
-            // 中央只保留教會職人名稱與英文，不再放額外狀態資訊
-            ctx.font = '900 28px sans-serif';
-            ctx.fillText(stampMeta.titleZh, 0, -8);
-            ctx.font = '800 13px sans-serif';
-            ctx.fillText(stampMeta.titleEn, 0, 18);
-            ctx.font = '850 11.5px monospace';
-            ctx.fillText(`${group} · ${type}`, 0, 39);
-            // 少量缺墨與雜點，保留真實蓋章感但不搶畫面
-            drawStampNick(ctx, 112, -2.66, 15, 3.0);
-            drawStampNick(ctx, 112, -1.02, 10, 2.3);
-            drawStampNick(ctx, 88, 0.62, 9, 1.8);
-            drawStampNick(ctx, 112, 2.34, 13, 2.6);
-            ctx.fillStyle = palette.accent;
-            ctx.globalAlpha = .30;
-            [
-                [-78,-37,1.8],[-88,14,1.4],[76,-44,1.6],[86,22,1.35],[56,78,1.2]
-            ].forEach(([x,y,r]) => {
-                ctx.beginPath();
-                ctx.arc(x,y,r,0,Math.PI*2);
-                ctx.fill();
-            });
-            ctx.textBaseline = 'alphabetic';
-            ctx.restore();
-            ctx.textAlign = 'left';
-            // Profile
-            // MBTI 人格特質
-            ctx.fillStyle = '#786F66';
-            ctx.font = '750 22px sans-serif';
-            ctx.fillText('MBTI TRAITS｜人格特質', 112, 1090);
-            const strengthParts = String(profile.strengths || '')
-                .split(/[；。]/)
-                .map(s => s.trim())
-                .filter(Boolean);
-            const traitText = `${type} ${profile.title}給人的印象是${profile.tags}。${strengthParts.slice(0, 2).join('，')}。`;
-            ctx.fillStyle = '#2D2925';
-            ctx.font = '700 29px sans-serif';
-            let py = 1143;
-            for (const line of profileWrapText(ctx, traitText, 790).slice(0, 5)) {
-                ctx.fillText(line, 112, py);
-                py += 43;
-            }
-            // 聖經人物簡介
-            ctx.fillStyle = '#786F66';
-            ctx.font = '750 21px sans-serif';
-            ctx.fillText('CHARACTER NOTE｜人物簡介', 112, 1338);
-            ctx.fillStyle = '#4F4943';
-            ctx.font = '650 25px sans-serif';
-            let cy = 1380;
-            for (const line of profileWrapText(ctx, profile.intro, 790).slice(0, 3)) {
-                ctx.fillText(line, 112, cy);
-                cy += 37;
-            }
-            // 資料列
-            ctx.fillStyle = 'rgba(255,255,255,.44)';
-            profileRoundRect(ctx, 112, 1510, 856, 184, 22);
-            ctx.fill();
-            const cells = [
-                ['FAITH｜信仰狂熱', profile.faith],
-                ['EQ｜情緒理解', profile.eq],
-                ['SOLITUDE｜孤獨指數', profile.lonely]
-            ];
-            cells.forEach((cell, i) => {
-                const x = 150 + i * 270;
-                ctx.fillStyle = '#756C62';
-                ctx.font = '750 16px sans-serif';
-                ctx.fillText(cell[0], x, 1565);
-                ctx.fillStyle = palette.deep;
-                ctx.font = '900 48px sans-serif';
-                ctx.fillText(`${cell[1]}/10`, x, 1624);
-            });
-            // Footer
-            ctx.fillStyle = palette.accent;
-            ctx.fillRect(112, 1730, 856, 5);
-            ctx.fillStyle = '#2D2925';
-            ctx.font = '800 24px sans-serif';
-            ctx.fillText('ISSUED BY｜發行單位  教會小本本', 112, 1788);
-            ctx.fillStyle = '#746B62';
-            ctx.font = '650 21px sans-serif';
-            ctx.fillText('gbookchurch.github.io/MBTI/', 112, 1832);
-            ctx.textAlign = 'right';
-            ctx.font = '700 18px monospace';
-            ctx.fillText(`BIBLE<CHARACTER<${type}<<<<<<<<`, 968, 1832);
-            ctx.textAlign = 'left';
-            return await new Promise(resolve => canvas.toBlob(resolve, 'image/png', .95));
+            return window.MZ_SHARE.passport(type, { profile, group, art: getCharacterArt(profile.character), stamp: (PROFILE_STAMP_META[group] || PROFILE_STAMP_META.NT).titleZh });
         }
         async function shareProfilePassport(type) {
             const profile = MBTI_PROFILE_MASTER[type];
@@ -1058,7 +758,8 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             setField('pastor-character', entry.pastor.character || '…');
             setField('lay-percent', Number(entry.lay.percent).toFixed(1));
             setField('pastor-percent', Number(entry.pastor.percent).toFixed(1));
-            setField('rarity-stars', getRarityStars(entry.lay.percent));
+            setField('lay-per100', Math.max(1, Math.round(entry.lay.percent)));
+            setField('lay-count', entry.lay.count.toLocaleString('zh-TW'));
             renderLookupTemperament(type);
             renderProfileTags(master.tags);
             renderProfileList('profile-strengths', master.strengths);
@@ -1090,10 +791,11 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
             if (announcer) {
                 announcer.textContent = `${type} 的聖經人物是${master.character}，檔案已經打開。`;
             }
-            if (options.updateUrl !== false) updateUrlType(type);
+            if (options.updateUrl !== false) { window.__mbtiPicked = type; updateUrlType(type); }
+            document.dispatchEvent(new CustomEvent('mbti:type', { detail: { type } }));
             document.title = `${type}｜教會 MBTI 圖鑑`;
             // 手機不再跳出底部抽屜，直接留在頁面閱讀；點選後只把結果帶到視線附近。
-            if (mobileLookupSheetMedia.matches && options.scrollResult !== false) {
+            if (mobileLookupSheetMedia.matches && options.updateUrl !== false && options.scrollResult !== false) {
                 window.requestAnimationFrame(() => {
                     result?.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
                 });
@@ -1434,7 +1136,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
 /* v223-chapter-deeplink-share-script */
 (function(){
   const chapters=[
-    {slug:'overview', target:'top', title:'教會 MBTI 大調查', share:false},
+    {slug:'overview', target:'top', title:'教會 MBTI 圖鑑', share:false},
     {slug:'core-findings', target:'discovery-section', title:'核心發現'},
     {slug:'mbti-profile', target:'mbti-lookup', title:'關於我的小檔案'},
     {slug:'ranking', target:'ranking-compare', title:'16 型排行榜'},
@@ -1496,7 +1198,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
   }
   async function shareChapter(slug,title,button){
     const url=buildUrl(slug);
-    const shareTitle=`教會 MBTI 大調查｜${title}`;
+    const shareTitle=`教會 MBTI 圖鑑｜${title}`;
     try{
       if(navigator.share && location.protocol!=='file:'){
         await navigator.share({title:shareTitle,url});
@@ -1529,7 +1231,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     btn.className='chapter-share-btn is-section-share';
     btn.dataset.chapterSlug=chapter.slug;
     btn.setAttribute('aria-label',`分享「${chapter.title}」章節`);
-    btn.textContent='分享這一段 ↗';
+    btn.textContent='分享這一段';
     btn.addEventListener('click',()=>shareChapter(chapter.slug,chapter.title,btn));
     const heading=section.querySelector(':scope > .section-title, :scope > h2, h2.section-title, .final-hub-heading h2');
     if(heading) heading.insertAdjacentElement('beforebegin',btn);
@@ -1541,7 +1243,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     const btn=document.createElement('button');
     btn.type='button';
     btn.className='chapter-share-btn enfj-case-share-btn';
-    btn.textContent='分享這個懸案 ↗';
+    btn.textContent='分享這個懸案';
     btn.setAttribute('aria-label','分享 ENFJ 教會數據懸案');
     btn.addEventListener('click',()=>shareChapter('enfj-case','ENFJ 教會數據懸案',btn));
     head.appendChild(btn);
@@ -1650,7 +1352,7 @@ const MODERN_ART = {"提摩太．凱勒 Timothy Keller":"assets/images/img-709ce
     section.classList.toggle('is-collapsed',!open);
     button.setAttribute('aria-expanded',open?'true':'false');
     const cfg=configs[id];
-    button.innerHTML=`${open?cfg.open:cfg.closed} <b aria-hidden="true">${open?'↑':'↓'}</b>`;
+    button.textContent=open?cfg.open:(button.dataset.closedLabel||cfg.closed);
     if(open && scroll){
       requestAnimationFrame(()=>{
         section.scrollIntoView({behavior:'smooth',block:'start'});

@@ -122,6 +122,7 @@
     });
   }
 
+  window.loadMbtiFeature = load;
   loadFromHash();
   window.addEventListener('hashchange', loadFromHash);
 })();

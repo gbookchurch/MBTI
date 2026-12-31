@@ -1280,54 +1280,12 @@ async function sharePastorLink(){
   try{await copyTextFallback(url);setShareStatus(location.protocol==='file:'?'連結複製好了，網站上線後朋友就能用這個連結看到你的結果。':'連結複製好了。')}
   catch(e){setShareStatus('沒辦法自動複製，請直接複製瀏覽器上方的網址。')}
 }
-function roundRectPath(ctx,x,y,w,h,r){
-  const rr=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath();
+function buildPastorShareImage(){
+  return window.MZ_SHARE.pastor(DATA.map((d,i)=>{
+    const o=d.opts[answers[i]],c=orderedCandidates(d,answers[i])[0];
+    return {tab:d.tab,desc:pastorRecordDescription(d,o),signal:o.signal,instinct:o.instinct,role:o.role,character:c.character,art:art(c.character)};
+  }));
 }
-function wrapCanvasText(ctx,text,maxWidth){
-  const chars=[...String(text||'')],lines=[];let line='';
-  chars.forEach(ch=>{const test=line+ch;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=ch}else line=test});
-  if(line)lines.push(line);return lines;
-}
-function buildPastorShareCanvas(){
-  const W=1080,H=1580,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
-  const ctx=canvas.getContext('2d');
-  const font='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
-  const cards=[
-    {deep:'#315746',light:'#EAF1EC',border:'#C9D8D0',accent:'#315746'},
-    {deep:'#A95E40',light:'#F7EAE3',border:'#E6C9BB',accent:'#8F4F38'},
-    {deep:'#876B2B',light:'#F7EED4',border:'#E6D6A3',accent:'#6F5725'},
-    {deep:'#456858',light:'#EDF3EF',border:'#D0DDD6',accent:'#365548'},
-    {deep:'#5A7669',light:'#F1F5F2',border:'#D8E2DC',accent:'#456153'}
-  ];
-  ctx.fillStyle='#F8F4EA';ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#24483A';ctx.fillRect(0,0,W,240);
-  ctx.fillStyle='#D6B564';ctx.font=`900 28px ${font}`;ctx.fillText('5 SCENES｜五個情境',78,72);
-  ctx.textAlign='right';ctx.fillStyle='#FFF9EF';ctx.font=`900 23px ${font}`;ctx.fillText('教會小本本',1002,68);
-  ctx.fillStyle='rgba(255,249,239,.68)';ctx.font=`600 15px ${font}`;ctx.fillText('gbookchurch.github.io/MBTI/',1002,98);ctx.textAlign='left';
-  ctx.fillStyle='#FFF9EF';ctx.font=`900 58px ${font}`;ctx.fillText('你的牧養直覺紀錄',78,145);
-  ctx.fillStyle='rgba(255,249,239,.78)';ctx.font=`500 25px ${font}`;ctx.fillText('遇到五個不同的狀況，你第一個想到什麼？',78,195);
-  let y=278;
-  DATA.forEach((d,i)=>{
-    const o=d.opts[answers[i]],c=cards[i],x=72,w=936,h=214,head=52;
-    ctx.fillStyle=c.light;roundRectPath(ctx,x,y,w,h,24);ctx.fill();
-    ctx.strokeStyle=c.border;ctx.lineWidth=2;roundRectPath(ctx,x,y,w,h,24);ctx.stroke();
-    ctx.save();roundRectPath(ctx,x,y,w,h,24);ctx.clip();ctx.fillStyle=c.deep;ctx.fillRect(x,y,w,head);ctx.restore();
-    ctx.fillStyle='#FFF9EF';ctx.font=`900 26px ${font}`;ctx.fillText(`${i+1}. ${d.tab}`,x+28,y+35);
-    ctx.fillStyle='#403B36';ctx.font=`800 27px ${font}`;
-    const desc=wrapCanvasText(ctx,pastorRecordDescription(d,o),w-56).slice(0,2);
-    desc.forEach((line,li)=>ctx.fillText(line,x+28,y+92+li*36));
-    const metaY=y+170;
-    ctx.fillStyle=c.accent;ctx.font=`900 28px ${font}`;ctx.fillText(o.signal.replace(/x/gi,'●'),x+28,metaY);
-    ctx.fillStyle='#403B36';ctx.font=`800 23px ${font}`;ctx.fillText(`先想到：${o.instinct}`,x+205,metaY);
-    ctx.fillStyle=c.accent;ctx.globalAlpha=.76;ctx.font=`700 21px ${font}`;ctx.textAlign='right';ctx.fillText(o.role,x+w-28,metaY);ctx.textAlign='left';ctx.globalAlpha=1;
-    y+=232;
-  });
-  ctx.fillStyle='#315746';ctx.font=`900 25px ${font}`;ctx.fillText('五題選起來不像同一種人，也很正常。',78,1462);
-  ctx.fillStyle='#756D64';ctx.font=`500 20px ${font}`;ctx.fillText('這五題看的是你第一個想到什麼，不會把你歸成某一種牧者。',78,1500);
-  ctx.fillStyle='#A68439';ctx.font=`800 19px ${font}`;ctx.textAlign='right';ctx.fillText('人物小劇場・牧者版',1002,1500);ctx.textAlign='left';
-  return canvas;
-}
-function canvasBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('image encode failed')),'image/png'))}
 function downloadBlob(blob,name){
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
@@ -1335,7 +1293,7 @@ async function sharePastorImage(){
   if(!answers.every(v=>v!==null))return;
   try{
     setShareStatus('正在做結果圖…');
-    const blob=await canvasBlob(buildPastorShareCanvas());
+    const blob=await buildPastorShareImage();
     const file=new File([blob],'我的牧養直覺紀錄.png',{type:'image/png'});
     if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
       try{await navigator.share({title:'我的牧養直覺紀錄',text:`教會小本本｜我的五個牧養直覺結果。\n一起測測：${PASTOR_SHARE_SITE}`,files:[file]});setShareStatus('分享選單已開啟。');return}

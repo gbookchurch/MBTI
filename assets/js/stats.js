@@ -465,7 +465,7 @@
     const assumption = document.createElement('div');
     assumption.className = 'pastor-guess-assumption';
     const assumptionKicker = document.createElement('span');
-    assumptionKicker.textContent = 'CHECK YOUR ASSUMPTION';
+    assumptionKicker.textContent = '跟你想的一樣嗎';
     const assumptionText = document.createElement('p');
     assumptionText.textContent = correct
       ? '猜中了！你對牧者的印象，跟這次的調查剛好一樣。'
@@ -489,7 +489,7 @@
     const question = questions[index];
     progress.textContent = String(index + 1);
     scoreEl.textContent = String(score);
-    qNo.textContent = `QUESTION ${String(index + 1).padStart(2,'0')}`;
+    qNo.textContent = `第 ${index + 1} 題`;
     qText.textContent = question.title;
     const guessedLetter = guesses.get(question.id);
     const answered = Boolean(guessedLetter);
@@ -528,7 +528,7 @@
     final.hidden = false;
     const [title,copy] = resultCopy();
     final.innerHTML = `
-      <small>YOUR PASTOR PREDICTION SCORE</small>
+      <small>你的猜題成績</small>
       <h4>${title}</h4>
       <div class="pastor-final-score">${score}<span style="font-size:.34em;font-weight:800;color:#80665A"> / 12</span></div>
       <p>${copy}</p>
