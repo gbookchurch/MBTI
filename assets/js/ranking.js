@@ -102,7 +102,7 @@
       box.className = `rank-mobile-detail-data is-${side}`;
       const kicker = document.createElement('div');
       kicker.className = 'rank-mobile-detail-kicker';
-      kicker.textContent = '本次樣本資料';
+      kicker.textContent = '這次的結果';
       const stats = document.createElement('div');
       stats.className = 'rank-mobile-detail-stats';
       [
@@ -121,17 +121,17 @@
       const context = document.createElement('p');
       context.className = 'rank-mobile-detail-context';
       const every = approxEvery(info.percent);
-      context.textContent = `在本次 ${formatCount(TOTALS[side])} 份${LABELS[side]}有效分型中，${type} ${info.character}共有 ${formatCount(info.count)} 人，占 ${info.percent.toFixed(1)}%。${every ? `換算約每 ${every} 位參與者中有 1 位落在這一型。` : ''}`;
+      context.textContent = `這次有算出類型的 ${formatCount(TOTALS[side])} 位${LABELS[side]}裡，${type} ${info.character}型有 ${formatCount(info.count)} 人，占 ${info.percent.toFixed(1)}%。${every ? `大約每 ${every} 個人就有 1 個。` : ''}`;
       box.append(kicker, stats, context);
       if (other) {
         const compare = document.createElement('p');
         compare.className = 'rank-mobile-detail-compare';
-        compare.textContent = `同一個 ${type} 在${LABELS[otherSide]}榜排第 ${other.rank} 名，占 ${other.percent.toFixed(1)}%，對應聖經人物是${other.character}。`;
+        compare.textContent = `${type} 在${LABELS[otherSide]}榜排第 ${other.rank} 名，占 ${other.percent.toFixed(1)}%，對應聖經人物是${other.character}。`;
         box.appendChild(compare);
       }
       const note = document.createElement('p');
       note.className = 'rank-mobile-detail-note';
-      note.textContent = '比例只描述本次自願參與樣本，不代表台灣基督徒整體人口。';
+      note.textContent = '這是這次來填測驗的人的比例，不能代表全台灣的基督徒。';
       box.appendChild(note);
       detail.insertBefore(box, detail.firstChild);
     });

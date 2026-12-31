@@ -2,14 +2,14 @@
 (() => {
     const QUESTION_DATA = {
         lay: {
-            label: '信徒版',
+            label: '平信徒版',
             rows: 27354,
-            note: '12 題作答統計使用目前可取得的原始匯出資料。平信徒版涵蓋 27,354 筆結果、牧者版涵蓋 1,943 筆結果；個別題目可能有少量未作答，因此各題有效樣本數略有不同。16 型排行榜則採用較新的有效分型資料。',
+            note: '12 題的統計用的是目前能匯出的作答紀錄，平信徒 27,354 筆、牧者 1,943 筆。有些人會跳過幾題，所以每題的人數不太一樣。16 型排行榜用的資料比較新，人數也比較多。',
             highlights: [
-                ['Q12｜遇到家庭變故','37.9%','禱告鼓勵和陪伴幾乎並列','「動員禱告與鼓勵」最多人選，「馬上組關懷小組給陪伴」也有 36.4%，只差 1.5 個百分點。'],
-                ['Q7｜什麼算好講道','27.1%','理性與感性都要','只講道理或只講感動都不是最多人的答案。'],
-                ['Q10｜做重大抉擇','32.4%','內心平安排第一','第二名「事實印證＋靈性感動」也有 24.8%。'],
-                ['Q3｜教會討論爭議事工','34.2%','先安靜分析利弊','這題第一名是「安靜分析利弊」，第二名「出面協調」占 22.9%。']
+                ['Q12｜遇到家庭變故','37.9%','禱告和陪伴幾乎一樣多','「動員禱告與鼓勵」最多人選，「馬上組關懷小組給陪伴」也有 36.4%，只差 1.5 個百分點。'],
+                ['Q7｜什麼算好講道','27.1%','要講道理，也要有感動','最多人選理性和感性兼具，只有其中一種都沒拿到第一。'],
+                ['Q10｜做重大抉擇','32.4%','最多人看心裡平不平安','第二名「事實印證＋靈性感動」也有 24.8%。'],
+                ['Q3｜教會討論爭議事工','34.2%','先安靜觀察再說','最多人選「安靜分析利弊」，第二名是「出面協調」，占 22.9%。']
             ],
             questions: [
                 {id:1,n:27348,title:'主日崇拜剛結束，你最自然的下一步是……？',options:[
@@ -125,12 +125,12 @@
         pastor: {
             label: '牧者版',
             rows: 1943,
-            note: '12 題作答統計使用目前可取得的原始匯出資料。平信徒版涵蓋 27,354 筆結果、牧者版涵蓋 1,943 筆結果；個別題目可能有少量未作答，因此各題有效樣本數略有不同。16 型排行榜則採用較新的有效分型資料。',
+            note: '12 題的統計用的是目前能匯出的作答紀錄，平信徒 27,354 筆、牧者 1,943 筆。有些人會跳過幾題，所以每題的人數不太一樣。16 型排行榜用的資料比較新，人數也比較多。',
             highlights: [
-                ['Q2｜預備主日講章','53.0%','超過一半最享受找故事','「故事的敘說者」明顯第一，比神學架構、異象或即興探索都高。'],
-                ['Q4｜向未信者傳福音','50.9%','先做朋友，再談信仰','超過一半選「關係的建立者」，是這題最集中的答案。'],
-                ['Q9｜最核心的牧者角色','46.2%','第一名還是「牧人」','教師、先知、僕人都有支持者，但陪伴羊群明顯站上第一。'],
-                ['Q11｜累了怎麼安息','42.4%','真的累了，只想先消失一下','最多人選「歸隱田園」：安排一段不被打擾的長假，徹底放空、獨處。']
+                ['Q2｜預備主日講章','53.0%','一半以上最喜歡找故事','「故事的敘說者」遙遙領先，遠遠超過研究神學、傳遞異象和等聖靈感動。'],
+                ['Q4｜向未信者傳福音','50.9%','先做朋友，再談信仰','「關係的建立者」拿到一半以上，第二名「故事的見證者」只有 19.7%。'],
+                ['Q9｜最核心的牧者角色','46.2%','最多人選「牧人」','僕人、先知、教師也有人選，但還是陪伴羊群最多。'],
+                ['Q11｜累了怎麼安息','42.4%','真的累了，只想先消失幾天','最多人選「歸隱田園」：放一段沒人打擾的長假，自己一個人放空。']
             ],
             questions: [
                 {id:1,n:1941,title:'一位核心同工帶著混亂又痛苦的人生難題（家庭、工作、信仰危機交織）來向你求助，你的牧養直覺第一時間會傾向……？',options:[
@@ -260,10 +260,10 @@
         });
         heading.textContent = `Q${question.id}｜${question.title}`;
         // v311：每題有效回答數不同，樣本標籤跟著題目更新。
-        if (question.n) samplePill.textContent = `${data.label}｜本題有效回答 n = ${question.n.toLocaleString('zh-TW')}`;
+        if (question.n) samplePill.textContent = `${data.label}｜這題有 ${question.n.toLocaleString('zh-TW')} 人回答`;
         const topName = top[1] ? `${top[0]}｜${top[1]}` : `${top[0]}｜${top[2]}`;
         if (second && gap < 1) {
-            summary.innerHTML = `<span class="question-summary-label">最多人選</span><span class="question-summary-text"><strong>${topName}</strong>（${pctText(top[4])}%），但第二名只差 <strong>${pctText(gap)} 個百分點</strong>。</span>`;
+            summary.innerHTML = `<span class="question-summary-label">最多人選</span><span class="question-summary-text"><strong>${topName}</strong>（${pctText(top[4])}%），第二名只差 <strong>${pctText(gap)} 個百分點</strong>。</span>`;
         } else {
             summary.innerHTML = `<span class="question-summary-label">最多人選</span><span class="question-summary-text"><strong>${topName}</strong>，占 <strong>${pctText(top[4])}%</strong>。</span>`;
         }
@@ -348,7 +348,7 @@
             if (selected && focusSwitch) button.focus();
         });
         samplePill.textContent = `${data.label}｜${data.rows.toLocaleString('zh-TW')} 筆結果`;
-        explorerLabel.textContent = currentAudience === 'pastor' ? '看看牧者的心態' : '看看會友的心思';
+        explorerLabel.textContent = currentAudience === 'pastor' ? '看看牧者怎麼選' : '看看平信徒怎麼選';
         note.innerHTML = `<strong>資料說明：</strong>${data.note}`;
         renderHighlights(data);
         buildTabs();
@@ -439,7 +439,7 @@
     const verdict = document.createElement('div');
     verdict.className = 'pastor-guess-verdict';
     const b = document.createElement('b');
-    b.textContent = correct ? '你猜中了。' : '這題和你想的不一樣。';
+    b.textContent = correct ? '你猜中了。' : '跟你想的不一樣。';
     const span = document.createElement('span');
     const answerName = answer[1] || answer[2];
     span.textContent = `牧者最多選 ${answer[0]}｜${answerName}，占 ${pct(answer[4])}%。${correct ? '' : `你猜的是 ${guessedLetter}${guessed?.[1] ? `｜${guessed[1]}` : ''}。`}`;
@@ -468,8 +468,8 @@
     assumptionKicker.textContent = 'CHECK YOUR ASSUMPTION';
     const assumptionText = document.createElement('p');
     assumptionText.textContent = correct
-      ? '你猜中了。不過先別急著把它當成「很懂牧者」：也可能只是你原本對牧者的想像，剛好跟這次調查一致。'
-      : '猜錯也很有意思。你剛剛選的答案，可能就是你心裡覺得「牧者應該會這樣選」的答案。';
+      ? '猜中了！你對牧者的印象，跟這次的調查剛好一樣。'
+      : '沒猜中也沒關係，你剛剛選的，可能就是你覺得牧者「應該」會選的答案。';
     assumption.append(assumptionKicker,assumptionText);
     reveal.append(verdict,bars,assumption);
   }
@@ -503,9 +503,9 @@
     final.hidden = true;
   }
   function resultCopy(){
-    if (score >= 9) return ['牧者雷達很準','你對這批牧者樣本的選擇直覺抓得很準，很多答案都沒有出乎你意料。'];
-    if (score >= 5) return ['抓到不少牧養直覺','你抓到了一些明顯趨勢，但也有幾題顯示：實際資料和我們腦中的牧者印象不完全一樣。'];
-    return ['資料給了你不少意外','這 12 題裡有不少答案和你的預測不同；也正因如此，這批資料值得看。'];
+    if (score >= 9) return ['牧者雷達很準','這些牧者會怎麼選，你幾乎都猜得到，是不是平常就很常跟牧者聊天？'];
+    if (score >= 5) return ['滿了解牧者的','有些題目你一猜就中，也有幾題跟你想的不一樣。'];
+    return ['牧者跟你想的不太一樣','這 12 題有不少答案讓你猜錯，可以去看看牧者們到底怎麼選。'];
   }
   async function shareScore(){
     const url = `${location.origin}${location.pathname}#faith-stats`;
@@ -532,11 +532,11 @@
       <h4>${title}</h4>
       <div class="pastor-final-score">${score}<span style="font-size:.34em;font-weight:800;color:#80665A"> / 12</span></div>
       <p>${copy}</p>
-      <p class="pastor-guess-final-reflection">這不是在考你「懂不懂牧者」。比較像是把自己的直覺拿出來對照看看：哪些跟這次調查一樣，哪些不一樣。</p>
+      <p class="pastor-guess-final-reflection">分數不重要，下次遇到你的牧者，可以直接問問他會怎麼選。</p>
       <div class="pastor-guess-final-actions">
         <button type="button" data-restart>再猜一次</button>
         <button class="is-secondary" type="button" data-share-score>分享我的分數</button>
-        <button class="is-secondary" type="button" data-open-stats>看牧者完整統計</button>
+        <button class="is-secondary" type="button" data-open-stats>看牧者的完整統計</button>
       </div>`;
     final.querySelector('[data-restart]')?.addEventListener('click', restart);
     final.querySelector('[data-share-score]')?.addEventListener('click', shareScore);
