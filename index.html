@@ -1247,44 +1247,14 @@
 </div></div></div><button aria-controls="pastor-extra-shell" aria-expanded="false" class="pastor-list-toggle" id="pastor-list-toggle" type="button">＋ 看完整 16 型牧者排行榜</button>
 </section>
 </div>
-<section aria-labelledby="question-stats-title" class="f-section question-game-mode interactive-drawer drawer-theme-stats is-collapsed" data-audience="lay" id="question-stats-section">
-<div class="mz-head"><div class="mz-title"><h2 class="section-title" id="question-stats-title">信仰答題統計</h2></div><p class="mz-intro">測驗裡的 12 題，大家都怎麼選？先猜猜牧者的答案，再看結果。</p></div>
-<div class="interactive-drawer-entry"><button aria-expanded="false" class="interactive-drawer-toggle" data-closed-label="來猜 12 題" data-drawer-toggle="question-stats-section" type="button">來猜 12 題</button></div>
+<section aria-labelledby="question-stats-title" class="f-section interactive-drawer drawer-theme-stats is-collapsed" data-audience="lay" data-mode="lay" id="question-stats-section">
+<div class="mz-head"><div class="mz-title"><h2 class="section-title" id="question-stats-title">信仰答題統計</h2></div><p class="mz-intro">測驗裡的 12 題，平信徒和牧者各自怎麼選，都在這裡。</p></div>
+<div class="interactive-drawer-entry"><button aria-expanded="false" class="interactive-drawer-toggle" data-closed-label="看 12 題結果" data-drawer-toggle="question-stats-section" type="button">看 12 題結果</button></div>
 <div class="mz-preview mz-rest"><h3>牧者累了，最想怎麼休息？</h3><ol><li><span>歸隱田園</span><i style="--w:100.0%"></i><strong>42.4%</strong></li><li><span>投入嗜好</span><i style="--w:73.6%"></i><strong>31.2%</strong></li><li><span>呼朋引伴</span><i style="--w:48.1%"></i><strong>20.4%</strong></li><li><span>重返校園</span><i style="--w:14.2%"></i><strong>6.0%</strong></li></ol></div>
 <div class="question-mode-switch-wrap">
-<div aria-label="切換互動模式" class="question-mode-switch" role="group">
-<button aria-pressed="true" class="question-mode-btn is-active" id="question-mode-game" type="button">猜猜牧者怎麼選</button>
-<button aria-pressed="false" class="question-mode-btn" id="question-mode-lay" type="button">平信徒版</button>
-<button aria-pressed="false" class="question-mode-btn" id="question-mode-pastor" type="button">牧者版</button>
-</div>
-</div>
-<div aria-live="polite" class="pastor-guess-game" id="pastor-guess-game">
-<div class="pastor-guess-head">
-<div>
-<h3>你猜，牧者最常怎麼選？</h3>
-<p>先猜哪個答案最多牧者選，再看結果。</p>
-</div>
-<div aria-label="遊戲進度" class="pastor-guess-scoreboard">
-<span><b id="pastor-guess-progress">1</b>/12</span>
-<small>目前猜中 <b id="pastor-guess-score">0</b> 題</small>
-</div>
-</div>
-<div class="pastor-guess-stage" id="pastor-guess-stage">
-<div class="pastor-guess-question-no" id="pastor-guess-question-no">第 1 題</div>
-<h4 id="pastor-guess-question"></h4>
-<div class="pastor-guess-options" id="pastor-guess-options"></div>
-<div class="pastor-guess-reveal" hidden="" id="pastor-guess-reveal"></div>
-<div class="pastor-guess-actions">
-<button class="pastor-guess-next" hidden="" id="pastor-guess-next" type="button">下一題</button>
-</div>
-</div>
-<div class="pastor-guess-final" hidden="" id="pastor-guess-final"></div>
-<p class="pastor-guess-data-note"><strong>答案怎麼來的：</strong>用 1,943 位牧者的作答紀錄統計，每題的比例都是用那一題實際回答的人數來算。</p>
-</div>
-<div class="question-audience-switch-wrap">
-<div aria-label="切換題目版本" class="question-audience-switch" role="group">
-<button aria-pressed="true" class="question-audience-btn" data-audience="lay" type="button">平信徒版</button>
-<button aria-pressed="false" class="question-audience-btn" data-audience="pastor" type="button">牧者版</button>
+<div aria-label="切換平信徒版或牧者版" class="question-mode-switch" role="group">
+<button aria-pressed="true" class="question-mode-btn question-audience-btn" data-audience="lay" id="question-mode-lay" type="button">平信徒版</button>
+<button aria-pressed="false" class="question-mode-btn question-audience-btn" data-audience="pastor" id="question-mode-pastor" type="button">牧者版</button>
 </div>
 </div>
 <div aria-label="四個題目結果摘要" class="question-stats-highlights" id="question-stats-highlights"></div>
